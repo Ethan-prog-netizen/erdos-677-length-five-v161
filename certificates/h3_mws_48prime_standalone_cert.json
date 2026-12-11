@@ -1,0 +1,63 @@
+{
+  "curve": "H_3",
+  "R": 3,
+  "equation": "y^2 = 9*t^6 + 48*t^5 - 150*t^3 + 48*t + 81",
+  "discriminant_factorization": "2^24 * 3^12 * 5^7 * 499",
+  "rank": 4,
+  "torsion_order": 1,
+  "saturation_index": 1,
+  "basis": [
+    "B0 = [inf_- - inf_+]",
+    "B1 = [(-2, 15) - inf_+]",
+    "B2 = [(-1, 12) - inf_+]",
+    "B3 = [(1, 6) - inf_+]"
+  ],
+  "standalone_zero_external_files": true,
+  "affine_cross_check_F_u_eq_3_F_v": {
+    "primes_checked": 48,
+    "mismatches": 0,
+    "smooth_affine_uv_witnesses": 51426,
+    "t5_eq_3_removable_singularity_witnesses": 52,
+    "python_check_secs": 1.791
+  },
+  "certificates_verified_live": {
+    "champion_45_prime_B720720": {
+      "B": 720720,
+      "B0": 144,
+      "lifts": [
+        5,
+        7,
+        13,
+        11
+      ],
+      "final_surviving_cosets": 0,
+      "canaries_passed": "3/3 at all 45 primes"
+    },
+    "ultra_small_48_prime_B720720": {
+      "B": 720720,
+      "B0": 144,
+      "p_max": 3877,
+      "lifts": [
+        5,
+        7,
+        13,
+        11
+      ],
+      "final_surviving_cosets": 0,
+      "canaries_passed": "3/3 at all 48 primes"
+    },
+    "smallest_mod_53_prime_B360360": {
+      "B": 360360,
+      "B0": 72,
+      "lifts": [
+        5,
+        7,
+        13,
+        11
+      ],
+      "final_surviving_cosets": 0,
+      "canaries_passed": "3/3 at all 53 primes"
+    }
+  },
+  "total_runtime_secs": 141.029
+}

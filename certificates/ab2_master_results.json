@@ -1,0 +1,67 @@
+{
+  "mission": "AB2_EPAD_wdet6u_Emergency_Repair",
+  "date": "2026-12-10",
+  "h2_audit": {
+    "model": "y^2 = 9*t^6 + 32*t^5 - 100*t^3 + 32*t + 36",
+    "disc_factorization": {"2": 26, "3": 6, "5": 7, "509": 1},
+    "n_real_roots": 0,
+    "torsion": {"p1": 7, "ord1": 143, "p2": 11, "ord2": 255, "gcd": 1, "trivial": true},
+    "rank_lower_bound": {
+      "method": "15 rational divisor classes in prod J(F_p)/5 across 8 good primes",
+      "primes": [73, 127, 197, 223, 257, 269, 283, 317],
+      "f5_rank": 4,
+      "pivots": ["[inf+-inf-]", "(-4, 102)", "(-2, 18)", "(-1, 9)"]
+    },
+    "rank_upper_bound": {
+      "method": "unconditional 2-descent in PARI/GP (bnfcertify=1, no GRH)",
+      "polredabs": "y^6 + 10*y^4 - 10*y^3 + 4*y + 10",
+      "clgp": [],
+      "dim_L_S_2": 13,
+      "dim_ker_norm": 9,
+      "dim_Q_S_2": 5,
+      "upper_bound": 4
+    },
+    "exact_rank": 4,
+    "sha_2_trivial": true,
+    "qc_viable": false,
+    "elliptic_quotients_exist": false,
+    "recommended_closure": "Rank-4 Stoll Index-1 + Dual Gaudron (2006/2007) + Richelot AGM + Exact GMP Rational GS LLL + Fincke-Pohst (identical to H_3)"
+  },
+  "h43_audit": {
+    "model": "y^2 = 81*t^6 + 192*t^5 - 600*t^3 + 192*t + 144",
+    "disc_factorization": {"2": 34, "3": 12, "5": 8, "7": 2, "181": 1},
+    "n_real_roots": 0,
+    "torsion": {"p1": 13, "ord1": 320, "p2": 17, "ord2": 483, "gcd": 1, "trivial": true},
+    "rank_upper_bound": {
+      "method": "exact unconditional 2-Selmer in PARI/GP (bnfcertify=1, no GRH, all 5 local images exact)",
+      "polredabs": "y^6 - 6*y^4 - 6*y^3 + 54*y^2 - 12*y + 14",
+      "clgp": [2],
+      "dim_L_S_2": 18,
+      "dim_ker_norm": 14,
+      "dim_selmer_2": 4
+    },
+    "rank_lower_bound": {"f2_span_known_points": 4},
+    "exact_rank": 4,
+    "sha_2_trivial": true,
+    "qc_viable": false,
+    "elliptic_quotients_exist": false,
+    "recommended_closure": "Rank-4 Stoll Index-1 + Dual Gaudron (2006/2007) + Richelot AGM + Exact GMP Rational GS LLL + Fincke-Pohst (identical to H_3)"
+  },
+  "gaudron_gap_fix": {
+    "consistent_group": "G = J(H_R)^{r+3} (pure abelian variety, y = 0, no G_a factor in G)",
+    "consistent_dimensions": {"r=4": 14, "r=5": 16, "r=6": 18},
+    "codimension_t": 2,
+    "field_degree_D": 5,
+    "exact_y_lim_identity": "f_R(alpha) = (scale * 5 * alpha^3 * (alpha^2 - 1))^2 for alpha = R^{1/5}",
+    "endz_certified_all_7": true,
+    "plim_indep_certified_all_7": true,
+    "obstruction_subgroup_theorem_proved": true
+  },
+  "literature_verified": {
+    "danesh_bianchetti_2026": "IJMTT 72(9), pp. 1-33, Sep 2026, doi:10.14445/22315373/IJMTT-V72I9P101",
+    "maxwelllaw_2026": "MaxwellLaw/erdos-677-research (25 Oct 2026, k=6)",
+    "k4its1t_2026": "k4its1t/erdos-677-length-five (28 Nov 2026, k=5)",
+    "julsgaard_2026": "Thomas Julsgaard preprint (30 Nov 2026; rev 2 Dec 2026 commit 88c56b9; k=6 verified, k=5 PARTIAL on EPAD)",
+    "kawane_2026": "Reid Ryo Kawane (4 Dec 2026, Zenodo; different lengths k=3,4,6 vs l=2 VERIFIED + k=6 equal blocks)"
+  }
+}

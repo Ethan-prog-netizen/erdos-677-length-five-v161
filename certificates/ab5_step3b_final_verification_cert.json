@@ -1,0 +1,852 @@
+{
+  "mission": "AB5_Step3B_Final_Exact_Verification",
+  "date": "2026-12-10",
+  "H_2": {
+    "curve": "H_2",
+    "R": "2",
+    "sheets": {
+      "neg": {
+        "M_final": 26,
+        "box_radius": 42,
+        "points_checked": 52200625,
+        "hits_below_aj_threshold": 9,
+        "height_ellipsoid_survivors": 0,
+        "min_height_excess_ratio": 32.915,
+        "rational_point_hits": 0,
+        "erdos_solutions_from_hits": [],
+        "verified_hits": [
+          {
+            "n": [
+              -42,
+              41,
+              -32,
+              -9
+            ],
+            "dist_L2_60d": 9.974282204018189e-05,
+            "h_hat_60d": 4408.974226187587,
+            "h_hat_max_allowed": 22.51577920607852,
+            "height_excess_ratio": 195.817,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -36,
+              41,
+              7,
+              37
+            ],
+            "dist_L2_60d": 0.00014194466902324319,
+            "h_hat_60d": 1539.1605092839716,
+            "h_hat_max_allowed": 21.98651585625395,
+            "height_excess_ratio": 70.005,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -31,
+              -5,
+              -32,
+              -3
+            ],
+            "dist_L2_60d": 0.00015284924073764793,
+            "h_hat_60d": 9264.278885613161,
+            "h_hat_max_allowed": 21.875493725171026,
+            "height_excess_ratio": 423.5,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -15,
+              32,
+              9,
+              -42
+            ],
+            "dist_L2_60d": 0.0001729388297579369,
+            "h_hat_60d": 713.9332566065796,
+            "h_hat_max_allowed": 21.690264926467957,
+            "height_excess_ratio": 32.915,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              12,
+              28,
+              22,
+              38
+            ],
+            "dist_L2_60d": 0.00019239066402588305,
+            "h_hat_60d": 9671.280019956115,
+            "h_hat_max_allowed": 21.53037982668384,
+            "height_excess_ratio": 449.192,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              19,
+              34,
+              -8,
+              -20
+            ],
+            "dist_L2_60d": 0.00011744366225897577,
+            "h_hat_60d": 4008.367437125313,
+            "h_hat_max_allowed": 22.270733723906368,
+            "height_excess_ratio": 179.984,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              21,
+              8,
+              7,
+              12
+            ],
+            "dist_L2_60d": 9.528183264890382e-05,
+            "h_hat_60d": 3662.4972002412683,
+            "h_hat_max_allowed": 22.58441310778562,
+            "height_excess_ratio": 162.169,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              30,
+              -12,
+              -8,
+              -14
+            ],
+            "dist_L2_60d": 9.896256332573674e-05,
+            "h_hat_60d": 767.9003988916711,
+            "h_hat_max_allowed": 22.527559401013825,
+            "height_excess_ratio": 34.087,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              32,
+              -38,
+              7,
+              18
+            ],
+            "dist_L2_60d": 0.00014772196551877243,
+            "h_hat_60d": 855.4568754792856,
+            "h_hat_max_allowed": 21.926674003202717,
+            "height_excess_ratio": 39.014,
+            "eliminated_by_height_ellipsoid": true
+          }
+        ]
+      },
+      "pos": {
+        "M_final": 26,
+        "box_radius": 42,
+        "points_checked": 52200625,
+        "hits_below_aj_threshold": 8,
+        "height_ellipsoid_survivors": 0,
+        "min_height_excess_ratio": 30.141,
+        "rational_point_hits": 0,
+        "erdos_solutions_from_hits": [],
+        "verified_hits": [
+          {
+            "n": [
+              -31,
+              38,
+              -7,
+              -18
+            ],
+            "dist_L2_60d": 0.00014772196551877243,
+            "h_hat_60d": 772.4089415633515,
+            "h_hat_max_allowed": 21.926674003202717,
+            "height_excess_ratio": 35.227,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -29,
+              12,
+              8,
+              14
+            ],
+            "dist_L2_60d": 9.896256332573674e-05,
+            "h_hat_60d": 679.0091422459451,
+            "h_hat_max_allowed": 22.527559401013825,
+            "height_excess_ratio": 30.141,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -20,
+              -8,
+              -7,
+              -12
+            ],
+            "dist_L2_60d": 9.528183264890382e-05,
+            "h_hat_60d": 3448.7189733534433,
+            "h_hat_max_allowed": 22.58441310778562,
+            "height_excess_ratio": 152.704,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -18,
+              -34,
+              8,
+              20
+            ],
+            "dist_L2_60d": 0.00011744366225897577,
+            "h_hat_60d": 3788.745887507696,
+            "h_hat_max_allowed": 22.270733723906368,
+            "height_excess_ratio": 170.122,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -11,
+              -28,
+              -22,
+              -38
+            ],
+            "dist_L2_60d": 0.00019239066402588305,
+            "h_hat_60d": 9332.61482282619,
+            "h_hat_max_allowed": 21.53037982668384,
+            "height_excess_ratio": 433.463,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              16,
+              -32,
+              -9,
+              42
+            ],
+            "dist_L2_60d": 0.0001729388297579369,
+            "h_hat_60d": 702.8206788467971,
+            "h_hat_max_allowed": 21.690264926467957,
+            "height_excess_ratio": 32.403,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              32,
+              5,
+              32,
+              3
+            ],
+            "dist_L2_60d": 0.00015284924073764793,
+            "h_hat_60d": 9607.322168425633,
+            "h_hat_max_allowed": 21.875493725171026,
+            "height_excess_ratio": 439.182,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              37,
+              -41,
+              -7,
+              -37
+            ],
+            "dist_L2_60d": 0.00014194466902324319,
+            "h_hat_60d": 1507.6701811016615,
+            "h_hat_max_allowed": 21.98651585625395,
+            "height_excess_ratio": 68.572,
+            "eliminated_by_height_ellipsoid": true
+          }
+        ]
+      }
+    },
+    "direct_small_v_scan_0_to_500": {
+      "v_max": 500,
+      "all_solutions": [
+        {
+          "u_orig": 5,
+          "v_orig": 4,
+          "U_center": 8,
+          "V_center": 7,
+          "t_ratio": "8/7",
+          "gap_u_minus_v": 1,
+          "separated_ge_5": false
+        }
+      ],
+      "separated_solutions_ge_5": []
+    },
+    "affine_mod_p_0over0_crosscheck": [
+      {
+        "p": 7,
+        "total_affine_U_V_sols_V_ne_0": 20,
+        "on_H_R_Fp": 18,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 11,
+        "total_affine_U_V_sols_V_ne_0": 24,
+        "on_H_R_Fp": 24,
+        "at_0over0_t5_eq_R": 0,
+        "all_accounted_for": true
+      },
+      {
+        "p": 13,
+        "total_affine_U_V_sols_V_ne_0": 24,
+        "on_H_R_Fp": 22,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 17,
+        "total_affine_U_V_sols_V_ne_0": 28,
+        "on_H_R_Fp": 26,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 19,
+        "total_affine_U_V_sols_V_ne_0": 30,
+        "on_H_R_Fp": 28,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 23,
+        "total_affine_U_V_sols_V_ne_0": 40,
+        "on_H_R_Fp": 38,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 29,
+        "total_affine_U_V_sols_V_ne_0": 42,
+        "on_H_R_Fp": 40,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 31,
+        "total_affine_U_V_sols_V_ne_0": 44,
+        "on_H_R_Fp": 44,
+        "at_0over0_t5_eq_R": 0,
+        "all_accounted_for": true
+      }
+    ],
+    "unconditional_separated_window_solutions": [],
+    "verdict": "UNCONDITIONAL_ZERO_SEPARATED_SOLUTIONS_CERTIFIED"
+  },
+  "H_{4/3}": {
+    "curve": "H_{4/3}",
+    "R": "4/3",
+    "sheets": {
+      "neg": {
+        "M_final": 44,
+        "box_radius": 46,
+        "points_checked": 74805201,
+        "hits_below_aj_threshold": 16,
+        "height_ellipsoid_survivors": 0,
+        "min_height_excess_ratio": 15.644,
+        "rational_point_hits": 0,
+        "erdos_solutions_from_hits": [],
+        "verified_hits": [
+          {
+            "n": [
+              -42,
+              21,
+              27,
+              -38
+            ],
+            "dist_L2_60d": 4.928754563885488e-05,
+            "h_hat_60d": 3273.1977666870407,
+            "h_hat_max_allowed": 26.344535895836582,
+            "height_excess_ratio": 124.246,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -34,
+              -29,
+              40,
+              -35
+            ],
+            "dist_L2_60d": 7.803062613793322e-05,
+            "h_hat_60d": 6026.296746160853,
+            "h_hat_max_allowed": 25.655390944970467,
+            "height_excess_ratio": 234.894,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -19,
+              -42,
+              -45,
+              -14
+            ],
+            "dist_L2_60d": 6.239887922540203e-05,
+            "h_hat_60d": 5354.975321284646,
+            "h_hat_max_allowed": 25.99072206247581,
+            "height_excess_ratio": 206.034,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -18,
+              -33,
+              -37,
+              14
+            ],
+            "dist_L2_60d": 2.479054900925483e-05,
+            "h_hat_60d": 729.1314538365627,
+            "h_hat_max_allowed": 27.375349295297124,
+            "height_excess_ratio": 26.635,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -16,
+              23,
+              -22,
+              40
+            ],
+            "dist_L2_60d": 3.6647498930826406e-05,
+            "h_hat_60d": 10862.646480682752,
+            "h_hat_max_allowed": 26.789025257588584,
+            "height_excess_ratio": 405.489,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -8,
+              -27,
+              -9,
+              43
+            ],
+            "dist_L2_60d": 8.280814858815802e-05,
+            "h_hat_60d": 2745.2066729223015,
+            "h_hat_max_allowed": 25.5662533294257,
+            "height_excess_ratio": 107.376,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -8,
+              -6,
+              -44,
+              -40
+            ],
+            "dist_L2_60d": 6.824391769700361e-05,
+            "h_hat_60d": 7678.960028806152,
+            "h_hat_max_allowed": 25.856410565448055,
+            "height_excess_ratio": 296.985,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -7,
+              3,
+              -36,
+              -12
+            ],
+            "dist_L2_60d": 7.30900195564376e-05,
+            "h_hat_60d": 1222.7082099494837,
+            "h_hat_max_allowed": 25.753505294511672,
+            "height_excess_ratio": 47.477,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              2,
+              0,
+              -16,
+              -11
+            ],
+            "dist_L2_60d": 2.4323068193017284e-05,
+            "h_hat_60d": 851.0762925549546,
+            "h_hat_max_allowed": 27.403905221010493,
+            "height_excess_ratio": 31.057,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              3,
+              9,
+              -8,
+              17
+            ],
+            "dist_L2_60d": 5.639935576266503e-05,
+            "h_hat_60d": 1307.1447095843553,
+            "h_hat_max_allowed": 26.142356429913374,
+            "height_excess_ratio": 50.001,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              12,
+              6,
+              12,
+              18
+            ],
+            "dist_L2_60d": 6.62590173432115e-05,
+            "h_hat_60d": 981.5576383116182,
+            "h_hat_max_allowed": 25.90068568393233,
+            "height_excess_ratio": 37.897,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              13,
+              36,
+              -15,
+              -37
+            ],
+            "dist_L2_60d": 6.944170042719602e-05,
+            "h_hat_60d": 2241.6249881388117,
+            "h_hat_max_allowed": 25.830311696943195,
+            "height_excess_ratio": 86.783,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              21,
+              -14,
+              -2,
+              -34
+            ],
+            "dist_L2_60d": 6.434355163741568e-05,
+            "h_hat_60d": 8931.12735710089,
+            "h_hat_max_allowed": 25.944687951550492,
+            "height_excess_ratio": 344.237,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              22,
+              33,
+              5,
+              -36
+            ],
+            "dist_L2_60d": 6.835061006609437e-05,
+            "h_hat_60d": 2159.5694770030723,
+            "h_hat_max_allowed": 25.85406730047539,
+            "height_excess_ratio": 83.529,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              23,
+              42,
+              13,
+              -8
+            ],
+            "dist_L2_60d": 1.4727990713308623e-05,
+            "h_hat_60d": 440.467614444608,
+            "h_hat_max_allowed": 28.156418313524,
+            "height_excess_ratio": 15.644,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              32,
+              39,
+              33,
+              -7
+            ],
+            "dist_L2_60d": 7.763040132525889e-05,
+            "h_hat_60d": 404.4569494306606,
+            "h_hat_max_allowed": 25.663104353415545,
+            "height_excess_ratio": 15.76,
+            "eliminated_by_height_ellipsoid": true
+          }
+        ]
+      },
+      "pos": {
+        "M_final": 44,
+        "box_radius": 46,
+        "points_checked": 74805201,
+        "hits_below_aj_threshold": 16,
+        "height_ellipsoid_survivors": 0,
+        "min_height_excess_ratio": 13.15,
+        "rational_point_hits": 0,
+        "erdos_solutions_from_hits": [],
+        "verified_hits": [
+          {
+            "n": [
+              -34,
+              -39,
+              -33,
+              7
+            ],
+            "dist_L2_60d": 7.763040132525889e-05,
+            "h_hat_60d": 337.46208113324394,
+            "h_hat_max_allowed": 25.663104353415545,
+            "height_excess_ratio": 13.15,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -25,
+              -42,
+              -13,
+              8
+            ],
+            "dist_L2_60d": 1.4727990713308623e-05,
+            "h_hat_60d": 381.22659223388115,
+            "h_hat_max_allowed": 28.156418313524,
+            "height_excess_ratio": 13.54,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -24,
+              -33,
+              -5,
+              36
+            ],
+            "dist_L2_60d": 6.835061006609437e-05,
+            "h_hat_60d": 2317.893630914317,
+            "h_hat_max_allowed": 25.85406730047539,
+            "height_excess_ratio": 89.653,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -23,
+              14,
+              2,
+              34
+            ],
+            "dist_L2_60d": 6.434355163741568e-05,
+            "h_hat_60d": 9297.185164502389,
+            "h_hat_max_allowed": 25.944687951550492,
+            "height_excess_ratio": 358.346,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -15,
+              -36,
+              15,
+              37
+            ],
+            "dist_L2_60d": 6.944170042719602e-05,
+            "h_hat_60d": 2407.702988136746,
+            "h_hat_max_allowed": 25.830311696943195,
+            "height_excess_ratio": 93.212,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -14,
+              -6,
+              -12,
+              -18
+            ],
+            "dist_L2_60d": 6.62590173432115e-05,
+            "h_hat_60d": 879.925289582495,
+            "h_hat_max_allowed": 25.90068568393233,
+            "height_excess_ratio": 33.973,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -5,
+              -9,
+              8,
+              -17
+            ],
+            "dist_L2_60d": 5.639935576266503e-05,
+            "h_hat_60d": 1213.2662069419216,
+            "h_hat_max_allowed": 26.142356429913374,
+            "height_excess_ratio": 46.41,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              -4,
+              0,
+              16,
+              11
+            ],
+            "dist_L2_60d": 2.4323068193017284e-05,
+            "h_hat_60d": 974.7629660344927,
+            "h_hat_max_allowed": 27.403905221010493,
+            "height_excess_ratio": 35.57,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              5,
+              -3,
+              36,
+              12
+            ],
+            "dist_L2_60d": 7.30900195564376e-05,
+            "h_hat_60d": 1354.1487295157115,
+            "h_hat_max_allowed": 25.753505294511672,
+            "height_excess_ratio": 52.581,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              6,
+              6,
+              44,
+              40
+            ],
+            "dist_L2_60d": 6.824391769700361e-05,
+            "h_hat_60d": 8027.965724494351,
+            "h_hat_max_allowed": 25.856410565448055,
+            "height_excess_ratio": 310.483,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              6,
+              27,
+              9,
+              -43
+            ],
+            "dist_L2_60d": 8.280814858815802e-05,
+            "h_hat_60d": 2608.9368437614717,
+            "h_hat_max_allowed": 25.5662533294257,
+            "height_excess_ratio": 102.046,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              14,
+              -23,
+              22,
+              -40
+            ],
+            "dist_L2_60d": 3.6647498930826406e-05,
+            "h_hat_60d": 10526.396844118355,
+            "h_hat_max_allowed": 26.789025257588584,
+            "height_excess_ratio": 392.937,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              16,
+              33,
+              37,
+              -14
+            ],
+            "dist_L2_60d": 2.479054900925483e-05,
+            "h_hat_60d": 818.1806468843942,
+            "h_hat_max_allowed": 27.375349295297124,
+            "height_excess_ratio": 29.887,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              17,
+              42,
+              45,
+              14
+            ],
+            "dist_L2_60d": 6.239887922540203e-05,
+            "h_hat_60d": 5661.589690454449,
+            "h_hat_max_allowed": 25.99072206247581,
+            "height_excess_ratio": 217.831,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              32,
+              29,
+              -40,
+              35
+            ],
+            "dist_L2_60d": 7.803062613793322e-05,
+            "h_hat_60d": 6078.283593168817,
+            "h_hat_max_allowed": 25.655390944970467,
+            "height_excess_ratio": 236.92,
+            "eliminated_by_height_ellipsoid": true
+          },
+          {
+            "n": [
+              40,
+              -21,
+              -27,
+              38
+            ],
+            "dist_L2_60d": 4.928754563885488e-05,
+            "h_hat_60d": 3125.2048062914378,
+            "h_hat_max_allowed": 26.344535895836582,
+            "height_excess_ratio": 118.628,
+            "eliminated_by_height_ellipsoid": true
+          }
+        ]
+      }
+    },
+    "direct_small_v_scan_0_to_500": {
+      "v_max": 500,
+      "all_solutions": [
+        {
+          "u_orig": 15,
+          "v_orig": 14,
+          "U_center": 18,
+          "V_center": 17,
+          "t_ratio": "18/17",
+          "gap_u_minus_v": 1,
+          "separated_ge_5": false
+        }
+      ],
+      "separated_solutions_ge_5": []
+    },
+    "affine_mod_p_0over0_crosscheck": [
+      {
+        "p": 7,
+        "total_affine_U_V_sols_V_ne_0": 22,
+        "on_H_R_Fp": 16,
+        "at_0over0_t5_eq_R": 6,
+        "all_accounted_for": true
+      },
+      {
+        "p": 11,
+        "total_affine_U_V_sols_V_ne_0": 24,
+        "on_H_R_Fp": 24,
+        "at_0over0_t5_eq_R": 0,
+        "all_accounted_for": true
+      },
+      {
+        "p": 13,
+        "total_affine_U_V_sols_V_ne_0": 24,
+        "on_H_R_Fp": 24,
+        "at_0over0_t5_eq_R": 0,
+        "all_accounted_for": true
+      },
+      {
+        "p": 17,
+        "total_affine_U_V_sols_V_ne_0": 28,
+        "on_H_R_Fp": 26,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 19,
+        "total_affine_U_V_sols_V_ne_0": 28,
+        "on_H_R_Fp": 28,
+        "at_0over0_t5_eq_R": 0,
+        "all_accounted_for": true
+      },
+      {
+        "p": 23,
+        "total_affine_U_V_sols_V_ne_0": 28,
+        "on_H_R_Fp": 26,
+        "at_0over0_t5_eq_R": 2,
+        "all_accounted_for": true
+      },
+      {
+        "p": 29,
+        "total_affine_U_V_sols_V_ne_0": 40,
+        "on_H_R_Fp": 40,
+        "at_0over0_t5_eq_R": 0,
+        "all_accounted_for": true
+      },
+      {
+        "p": 31,
+        "total_affine_U_V_sols_V_ne_0": 38,
+        "on_H_R_Fp": 38,
+        "at_0over0_t5_eq_R": 0,
+        "all_accounted_for": true
+      }
+    ],
+    "unconditional_separated_window_solutions": [],
+    "verdict": "UNCONDITIONAL_ZERO_SEPARATED_SOLUTIONS_CERTIFIED"
+  },
+  "elapsed_s": 0.743
+}

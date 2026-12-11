@@ -1,0 +1,373 @@
+{
+  "metadata": {
+    "agent": "Wave v152 Wall-1 Kill Agent W6 (Hostile Referee Audit of K17: Gaudron 2007 c_19..c_37 + Gaudron 2006 ASENS Prop. A.1)",
+    "problem": "Erdos Problem #677 (k = 5, all 5 curves R in {3/2, 3, 4, 6, 12})",
+    "author": "Ethan Cheung (@Ethan-prog-netizen)",
+    "date": "2026-12-09",
+    "precision_dps": 60,
+    "primary_sources_audited_verbatim": [
+      "E. Gaudron (2007), arXiv:math/0410082v2 (Gaudron_JNT.tex, Sec 1.2, 3.1-3.7, 4.1-4.6)",
+      "E. Gaudron (2006), Ann. Sci. ENS 39(5):699-773 (Sec 1, 3.1-3.3, 4.4, Theorem 3.1 eq. (14) p. 710, Appendix Prop. A.1 pp. 766-768 eqs. (111)-(113))"
+    ]
+  },
+  "verdicts": {
+    "a_gaudron_2007_std_4Theta": {
+      "verdict": "PASS",
+      "summary": "All c_19..c_37 formulas, exact c_24 = (g+1)!*(16)^(n-1), c_12 dominance, and 5-curve Std 4*Theta M_0 ceilings (9130, 12150, 12150, 15629, 15629) verified at 60-digit precision. 4*Theta = (2*Theta)^2 in P^15_Q is unconditionally Q-rational, symmetric, projectively normal, and factors through Kummer P^3.",
+      "minor_notes": [
+        "K17 metadata FINDING-2/3 prose had stale text claiming c_11^2 dominates c_12, whereas K17 code & c12_dominance_note correctly assert exact c_12 dominates K16 sharpened (c_11_eff)^2."
+      ]
+    },
+    "b_gaudron_2007_rebal_3Theta": {
+      "verdict": "FAIL",
+      "summary": "Sec 4.1.1 parameter rebalancing (alpha_U = 6g+6 at t=2) is 100% mathematically valid, BUT 3*Theta in P^8_Q FAILS two independent referee checks: (1) ALL FIVE curves H_R are IRREDUCIBLE SEXTICS over Q (NOT quintics! Zero Q-rational Weierstrass points!), so Theta and 3*Theta are NOT automatically Q-rational symmetric line bundles; (2) W1 Catch #1 (unproved +20 Kummer-to-P^8 lift overhead in c_5). Replacement: Gaudron 2007 Rebal 4*Theta PASSES unconditionally (log10(M_0) <= 3405, 4552, 4552, 5878, 5878)."
+    },
+    "c_gaudron_2006_thm_3_1": {
+      "verdict": "PASS",
+      "summary": "Theorem 3.1 eq. (14) (p. 710) PASSES unconditionally when instantiated with L_i = 2*Theta = O_J(2*W_1 - K_{H_R}) (Q-rational, ample, symmetric on all 5 irreducible sextics; h^0 = 4 => +log(2) to h_F; h_hat_{2*Theta} = h_hat_Stoll exact). Subgroup avoidance Hypothesis (1) holds unconditionally even with p_{r+2}=p_{r+3}=0_J because End(J)=Z, p_1..p_r, P_lim are Z-linearly independent, and Lambda|_{J^{r+1}x0x0} is surjective onto C^2 (coeff of z_{r+1} is 1). Exact Riemann-form norms ||u_i||_{sigma_0, 2*Theta} <= K17 bounds on all 5 curves."
+    },
+    "d_gaudron_2006_prop_A_1": {
+      "verdict": "PASS_AFTER_FIXING_2_EQ112_TRANSCRIPTION_BUGS",
+      "summary": "Proposition A.1 (pp. 766-768, eqs. (111)-(113)) APPLIES UNCONDITIONALLY with L_i = 2*Theta (zero Bug #1 s^2 blow-up!), and K17's reported ceilings (637, 828, 828, 1048, 1048) remain STRICTLY SAFE despite TWO real transcription bugs caught in K17's rhs_112: (Bug A1-1, underestimate) missing exponent g on c_15 inside log(4^t c_12 c_13 c_15^g / (3^g g! c_16)); (Bug A1-2, 23.4x-24.9x overestimate) multiplying (60 g^5 (g+t) n + 20 g^3 (g+t)) by log(1+c_12)/c_12 instead of 1/c_12. Fixing both bugs + upgrading to L_i = 2*Theta + exact Riemann-form norms tightens log10(M_0) to <= 630, 813, 813, 1031, 1031 (1940-4174 LLL digits)!"
+    }
+  },
+  "hostile_catches": [
+    {
+      "id": "W6-CATCH-1",
+      "severity": "CRITICAL_FORMULA_BUG",
+      "target": "K17 derive_gaudron_c19_c37_v150.py line 520 (Gaudron 2006 Prop. A.1 eq. (112))",
+      "detail": "K17 wrote c15 instead of c15**g inside log(4^t * c12 * c13 * c15^g / (3^g * g! * c16)), underestimating term3 by factor g in {14, 16, 18}."
+    },
+    {
+      "id": "W6-CATCH-2",
+      "severity": "FORMULA_BUG_CONSERVATIVE",
+      "target": "K17 derive_gaudron_c19_c37_v150.py line 519 (Gaudron 2006 Prop. A.1 eq. (112))",
+      "detail": "K17 multiplied (60*g^5*(g+t)*n + 20*g^3*(g+t)) by log(1+c12)/c12 instead of 1/c12, overestimating the dominant term by 23.4x-24.9x. Because this dominates W6-CATCH-1 by ~10^5x, K17's integer c_12 still satisfies verbatim eq. (112) with huge slack."
+    },
+    {
+      "id": "W6-CATCH-3",
+      "severity": "FATAL_FOR_3THETA_FIXABLE_FOR_G06",
+      "target": "K16/K17/W1 claim that deg(f_R) = 5 gives a Q-rational Weierstrass point and Q-rational symmetric Theta",
+      "detail": "ALL FIVE curves H_{3/2}, H_3, H_4, H_6, H_{12} are IRREDUCIBLE SEXTICS over Q (zero Q-rational Weierstrass points!). Kills Gaudron 2007 3*Theta in P^8_Q, while Gaudron 2006 Thm 3.1 & Prop. A.1 are immediately made 100% unconditional by taking L_i = 2*Theta = O_J(2*W_1 - K_{H_R}) (h^0 = 4, +log(2) to h_F, h_hat_{2*Theta} = h_hat_Stoll exact)."
+    },
+    {
+      "id": "W6-CATCH-4",
+      "severity": "SUBGROUP_AVOIDANCE_SUBTLETY_VERIFIED",
+      "target": "Gaudron 2006 ASENS Hypothesis (1) with period points p_{r+2} = p_{r+3} = 0_J",
+      "detail": "Theorem 1.1's stronger hypothesis (no mp in strict abelian subvariety) FAILS because p_{r+2}=p_{r+3}=0_J; HOWEVER, Theorem 3.1 / Prop A.1 Hypothesis (1) ONLY requires mp not in G' when W_{kbar} + t_{G'} != t_{G_{kbar}}, which HOLDS unconditionally because End(J)=Z, p_1..p_r, P_lim are Z-linearly independent, and the coefficient of z_{r+1} in Lambda is 1 != 0."
+    }
+  ],
+  "sextic_irreducibility": {
+    "H_3": {
+      "poly_str": "9*t**6 + 48*t**5 - 150*t**3 + 48*t + 81",
+      "factorization": "3*(3*t**6 + 16*t**5 - 50*t**3 + 16*t + 27)",
+      "degree": 6,
+      "irreducible_over_Q": true
+    },
+    "H_{3/2}": {
+      "poly_str": "36*t**6 + 96*t**5 - 300*t**3 + 96*t + 81",
+      "factorization": "3*(12*t**6 + 32*t**5 - 100*t**3 + 32*t + 27)",
+      "degree": 6,
+      "irreducible_over_Q": true
+    },
+    "H_4": {
+      "poly_str": "9*t**6 + 64*t**5 - 200*t**3 + 64*t + 144",
+      "factorization": "9*t**6 + 64*t**5 - 200*t**3 + 64*t + 144",
+      "degree": 6,
+      "irreducible_over_Q": true
+    },
+    "H_6": {
+      "poly_str": "9*t**6 + 96*t**5 - 300*t**3 + 96*t + 324",
+      "factorization": "3*(3*t**6 + 32*t**5 - 100*t**3 + 32*t + 108)",
+      "degree": 6,
+      "irreducible_over_Q": true
+    },
+    "H_{12}": {
+      "poly_str": "9*t**6 + 192*t**5 - 600*t**3 + 192*t + 1296",
+      "factorization": "3*(3*t**6 + 64*t**5 - 200*t**3 + 64*t + 432)",
+      "degree": 6,
+      "irreducible_over_Q": true
+    }
+  },
+  "riemann_form_norm_audit": {
+    "H_3": {
+      "sym_err": 1.868867925964691e-29,
+      "det_Im_tau": 1.646589,
+      "max_norm_1Theta": 24.0559,
+      "max_norm_2Theta": 34.0201,
+      "all_2Theta_le_k17_bound": true
+    },
+    "H_{3/2}": {
+      "sym_err": 1.48489322890971e-28,
+      "det_Im_tau": 1.802555,
+      "max_norm_1Theta": 2.7088,
+      "max_norm_2Theta": 3.8308,
+      "all_2Theta_le_k17_bound": true
+    },
+    "H_4": {
+      "sym_err": 1.57605692854153e-29,
+      "det_Im_tau": 1.310373,
+      "max_norm_1Theta": 2.3271,
+      "max_norm_2Theta": 3.291,
+      "all_2Theta_le_k17_bound": true
+    },
+    "H_6": {
+      "sym_err": 1.511698448838425e-29,
+      "det_Im_tau": 1.081219,
+      "max_norm_1Theta": 2.2389,
+      "max_norm_2Theta": 3.1663,
+      "all_2Theta_le_k17_bound": true
+    },
+    "H_{12}": {
+      "sym_err": 8.462607391791512e-30,
+      "det_Im_tau": 0.87698,
+      "max_norm_1Theta": 2.1285,
+      "max_norm_2Theta": 3.0101,
+      "all_2Theta_le_k17_bound": true
+    }
+  },
+  "gaudron_2007_4Theta_audit": {
+    "H_3": {
+      "c12_exact_int": "53045574319944657227559027781556320075776000",
+      "c24_exact_int": "21939135329599488000",
+      "exp_C0_std": 413,
+      "exp_C0_rebal": 153,
+      "std_4T_log10_M0": 9129.33871105,
+      "std_4T_log10_M0_ceil": 9130,
+      "rebal_4T_log10_M0": 3404.28676862,
+      "rebal_4T_log10_M0_ceil": 3405,
+      "matches_k17_within_1e6": true
+    },
+    "H_{3/2}": {
+      "c12_exact_int": "472789687173937455624881948478122198978103607296000",
+      "c24_exact_int": "95479116954416971776000",
+      "exp_C0_std": 475,
+      "exp_C0_rebal": 177,
+      "std_4T_log10_M0": 12149.0273694,
+      "std_4T_log10_M0_ceil": 12150,
+      "rebal_4T_log10_M0": 4551.72972614,
+      "rebal_4T_log10_M0_ceil": 4552,
+      "matches_k17_within_1e6": true
+    },
+    "H_4": {
+      "c12_exact_int": "472789687173937455624881948478122198978103607296000",
+      "c24_exact_int": "95479116954416971776000",
+      "exp_C0_std": 475,
+      "exp_C0_rebal": 177,
+      "std_4T_log10_M0": 12149.2907694,
+      "std_4T_log10_M0_ceil": 12150,
+      "rebal_4T_log10_M0": 4551.99319685,
+      "rebal_4T_log10_M0_ceil": 4552,
+      "matches_k17_within_1e6": true
+    },
+    "H_6": {
+      "c12_exact_int": "5298391384505929230703317037204039009911158659325362176000",
+      "c24_exact_int": "522461727974569669558272000",
+      "exp_C0_std": 537,
+      "exp_C0_rebal": 201,
+      "std_4T_log10_M0": 15628.1791679,
+      "std_4T_log10_M0_ceil": 15629,
+      "rebal_4T_log10_M0": 5877.8264725,
+      "rebal_4T_log10_M0_ceil": 5878,
+      "matches_k17_within_1e6": true
+    },
+    "H_{12}": {
+      "c12_exact_int": "5298391384505929230703317037204039009911158659325362176000",
+      "c24_exact_int": "522461727974569669558272000",
+      "exp_C0_std": 537,
+      "exp_C0_rebal": 201,
+      "std_4T_log10_M0": 15628.0244501,
+      "std_4T_log10_M0_ceil": 15629,
+      "rebal_4T_log10_M0": 5877.67171901,
+      "rebal_4T_log10_M0_ceil": 5878,
+      "matches_k17_within_1e6": true
+    }
+  },
+  "gaudron_2006_verbatim_audit": {
+    "H_3": {
+      "g": 14,
+      "t": 2,
+      "n": 7,
+      "c12_k17": "14079432419",
+      "c12_verbatim_min": "602563248",
+      "c12_overestimate_ratio": 23.3659,
+      "verbatim_eq112_rhs_at_k17_c12": 2.256784664,
+      "verbatim_eq112_lhs": 8.0,
+      "k17_c12_still_valid_verbatim": true,
+      "verbatim_eq112_slack_at_min_c12": 2.159202256e-09,
+      "log10_C_A1_verbatim": 1215.88852861,
+      "log10_c8_Thm31": 3667.65565114,
+      "unconditional_2Theta_exact_norms": {
+        "a_val": 48,
+        "max_log_ai": 1710.375203,
+        "log10_prod": 37.91014362,
+        "thm31_log10_M0": 1855.374298,
+        "thm31_log10_M0_ceil": 1856,
+        "propA1_log10_M0": 629.255935,
+        "propA1_log10_M0_ceil": 630,
+        "propA1_lll_digits": 1938
+      },
+      "unconditional_2Theta_k17_cons_norms": {
+        "a_val": 48,
+        "max_log_ai": 3921.959934,
+        "log10_prod": 41.89992088,
+        "thm31_log10_M0": 1857.36942,
+        "thm31_log10_M0_ceil": 1858,
+        "propA1_log10_M0": 631.2515111,
+        "propA1_log10_M0_ceil": 632,
+        "propA1_lll_digits": 1944
+      },
+      "k17_reported_Thm31_ceil": 1858,
+      "k17_reported_PropA1_ceil": 637,
+      "beats_k17_PropA1_ceil": true
+    },
+    "H_{3/2}": {
+      "g": 16,
+      "t": 2,
+      "n": 8,
+      "c12_k17": "32491692061",
+      "c12_verbatim_min": "1342467370",
+      "c12_overestimate_ratio": 24.203,
+      "verbatim_eq112_rhs_at_k17_c12": 2.528891552,
+      "verbatim_eq112_lhs": 9.0,
+      "k17_c12_still_valid_verbatim": true,
+      "verbatim_eq112_slack_at_min_c12": 1.669322213e-09,
+      "log10_C_A1_verbatim": 1593.16653628,
+      "log10_c8_Thm31": 4749.60389575,
+      "unconditional_2Theta_exact_norms": {
+        "a_val": 50,
+        "max_log_ai": 21.68728575,
+        "log10_prod": 27.31793296,
+        "thm31_log10_M0": 2391.079933,
+        "thm31_log10_M0_ceil": 2392,
+        "propA1_log10_M0": 812.6269021,
+        "propA1_log10_M0_ceil": 813,
+        "propA1_lll_digits": 2895
+      },
+      "unconditional_2Theta_k17_cons_norms": {
+        "a_val": 50,
+        "max_log_ai": 591.1244879,
+        "log10_prod": 44.3033702,
+        "thm31_log10_M0": 2399.573422,
+        "thm31_log10_M0_ceil": 2400,
+        "propA1_log10_M0": 821.121879,
+        "propA1_log10_M0_ceil": 822,
+        "propA1_lll_digits": 2924
+      },
+      "k17_reported_Thm31_ceil": 2400,
+      "k17_reported_PropA1_ceil": 828,
+      "beats_k17_PropA1_ceil": true
+    },
+    "H_4": {
+      "g": 16,
+      "t": 2,
+      "n": 8,
+      "c12_k17": "32491692061",
+      "c12_verbatim_min": "1342467370",
+      "c12_overestimate_ratio": 24.203,
+      "verbatim_eq112_rhs_at_k17_c12": 2.528891552,
+      "verbatim_eq112_lhs": 9.0,
+      "k17_c12_still_valid_verbatim": true,
+      "verbatim_eq112_slack_at_min_c12": 1.669322213e-09,
+      "log10_C_A1_verbatim": 1593.16653628,
+      "log10_c8_Thm31": 4749.60389575,
+      "unconditional_2Theta_exact_norms": {
+        "a_val": 50,
+        "max_log_ai": 16.00579955,
+        "log10_prod": 27.4091195,
+        "thm31_log10_M0": 2391.099527,
+        "thm31_log10_M0_ceil": 2392,
+        "propA1_log10_M0": 812.6464997,
+        "propA1_log10_M0_ceil": 813,
+        "propA1_lll_digits": 2895
+      },
+      "unconditional_2Theta_k17_cons_norms": {
+        "a_val": 50,
+        "max_log_ai": 591.1244879,
+        "log10_prod": 44.3033702,
+        "thm31_log10_M0": 2399.547419,
+        "thm31_log10_M0_ceil": 2400,
+        "propA1_log10_M0": 821.0958711,
+        "propA1_log10_M0_ceil": 822,
+        "propA1_lll_digits": 2924
+      },
+      "k17_reported_Thm31_ceil": 2400,
+      "k17_reported_PropA1_ceil": 828,
+      "beats_k17_PropA1_ceil": true
+    },
+    "H_6": {
+      "g": 18,
+      "t": 2,
+      "n": 9,
+      "c12_k17": "67871352306",
+      "c12_verbatim_min": "2721380941",
+      "c12_overestimate_ratio": 24.94,
+      "verbatim_eq112_rhs_at_k17_c12": 2.800721306,
+      "verbatim_eq112_lhs": 10.0,
+      "k17_c12_still_valid_verbatim": true,
+      "verbatim_eq112_slack_at_min_c12": 2.719507915e-09,
+      "log10_C_A1_verbatim": 2026.42236905,
+      "log10_c8_Thm31": 5982.67798873,
+      "unconditional_2Theta_exact_norms": {
+        "a_val": 53,
+        "max_log_ai": 14.81618387,
+        "log10_prod": 30.29069998,
+        "thm31_log10_M0": 3009.058755,
+        "thm31_log10_M0_ceil": 3010,
+        "propA1_log10_M0": 1030.698295,
+        "propA1_log10_M0_ceil": 1031,
+        "propA1_lll_digits": 4173
+      },
+      "unconditional_2Theta_k17_cons_norms": {
+        "a_val": 53,
+        "max_log_ai": 591.1244879,
+        "log10_prod": 49.71339632,
+        "thm31_log10_M0": 3018.770803,
+        "thm31_log10_M0_ceil": 3019,
+        "propA1_log10_M0": 1040.41168,
+        "propA1_log10_M0_ceil": 1041,
+        "propA1_lll_digits": 4212
+      },
+      "k17_reported_Thm31_ceil": 3019,
+      "k17_reported_PropA1_ceil": 1048,
+      "beats_k17_PropA1_ceil": true
+    },
+    "H_{12}": {
+      "g": 18,
+      "t": 2,
+      "n": 9,
+      "c12_k17": "67871352306",
+      "c12_verbatim_min": "2721380941",
+      "c12_overestimate_ratio": 24.94,
+      "verbatim_eq112_rhs_at_k17_c12": 2.800721306,
+      "verbatim_eq112_lhs": 10.0,
+      "k17_c12_still_valid_verbatim": true,
+      "verbatim_eq112_slack_at_min_c12": 2.719507915e-09,
+      "log10_C_A1_verbatim": 2026.42236905,
+      "log10_c8_Thm31": 5982.67798873,
+      "unconditional_2Theta_exact_norms": {
+        "a_val": 58,
+        "max_log_ai": 13.39041106,
+        "log10_prod": 30.42687891,
+        "thm31_log10_M0": 3009.049003,
+        "thm31_log10_M0_ceil": 3010,
+        "propA1_log10_M0": 1030.688543,
+        "propA1_log10_M0_ceil": 1031,
+        "propA1_lll_digits": 4173
+      },
+      "unconditional_2Theta_k17_cons_norms": {
+        "a_val": 58,
+        "max_log_ai": 591.1244879,
+        "log10_prod": 50.08533935,
+        "thm31_log10_M0": 3018.878942,
+        "thm31_log10_M0_ceil": 3019,
+        "propA1_log10_M0": 1040.519834,
+        "propA1_log10_M0_ceil": 1041,
+        "propA1_lll_digits": 4213
+      },
+      "k17_reported_Thm31_ceil": 3019,
+      "k17_reported_PropA1_ceil": 1048,
+      "beats_k17_PropA1_ceil": true
+    }
+  }
+}

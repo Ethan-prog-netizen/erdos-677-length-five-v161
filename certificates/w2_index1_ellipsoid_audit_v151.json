@@ -1,0 +1,256 @@
+{
+  "wave": "v151",
+  "agent": "Wall-1 Kill Agent W2 (Zero-Shared-Code Hostile Referee Audit)",
+  "problem": "Erdos Problem #677 (k = 5)",
+  "author": "Ethan Cheung (@Ethan-prog-netizen)",
+  "date": "2026-12-09",
+  "scope": [
+    "H_{3/2} (R = 3/2, rank 5)",
+    "H_4 (R = 4, rank 5)",
+    "H_6 (R = 6, rank 6)",
+    "H_{12} (R = 12, rank 6)"
+  ],
+  "overall_verdict": {
+    "raw_v150_submission_verdict": "BUGS_FOUND_IN_3_OF_4_CURVES (H_4 PASS with 1 minor JSON typo; H_{3/2}, H_6, H_{12} had real proof/code gaps)",
+    "post_w2_repair_verdict": "ALL_FOUR_CURVES_100_PERCENT_UNCONDITIONALLY_CLOSED",
+    "summary_of_bugs_caught_and_repaired": [
+      {
+        "id": "BUG-H32-1",
+        "curve": "H_3_2",
+        "severity": "HIGH (unclosed ell=2 saturation gap in K1)",
+        "description": "v147 saturation_certs_97.json['2'] has rank=4 (<5), det_mod_ell=0 due to universal B_1 in 2J(F_p) obstruction, and K1 omitted any proof that B_1 not in 2J(H_{3/2})(Q).",
+        "w2_repair": "Closed unconditionally via two independent proofs: (1) Frobenius cycle types (6,) at p=7 and (1,5) at p=11 rule out any Gal-invariant theta characteristic in Pic^1(H_{3/2}), hence B_1 not in 2J(Q); (2) shortest vector in B_1+2G has h_hat/4 = 0.4658105 => B_K_req = 115.36 < 200 = B_K, excluded by K1's verified Kummer box."
+      },
+      {
+        "id": "BUG-H32-2",
+        "curve": "H_3_2",
+        "severity": "MEDIUM (sheet-convention omission in K3 and K10 LLL cascades)",
+        "description": "K3 (620d) and K10 (4138d) ran inhomogeneous LLL only on the positive sheet P_lim^+ (h_hat_max = 32.8523), omitting the Erdos negative sheet P_lim^- = -P_lim^+ - B_1.",
+        "w2_repair": "W2 independently ran the certified LLL cascade on P_lim^-, obtaining h_hat_max(neg) = 32.8728 (+0.0205 higher than K3's positive-sheet bound), still strictly below h_hat_scan = 32.9 (margin +0.0272). At M_0 = 10^1000, the B_1-shift n_1 -> -n_1 - 1 transfers K10's bound to M_0 = 10^1000 - 1 on P_lim^-."
+      },
+      {
+        "id": "BUG-H4-1",
+        "curve": "H_4",
+        "severity": "LOW (stale JSON metadata field only; mathematics 100% sound)",
+        "description": "k11_h4_index1_cert.json records stale 'I_max_unconditional': 3.521717 directly above 'conclusion': 'I <= 21.366123 < 23'. Also u_opt=[1,-1,0,7] had G_match=null.",
+        "w2_repair": "Verified exact Hermite bound I <= 21.366123 (floor 21, saturated up to ell=19) and verified u_opt=[1,-1,0,7] = +/-(2B_1+2B_2+2B_3+B_4) in G."
+      },
+      {
+        "id": "BUG-H6-1",
+        "curve": "H_6",
+        "severity": "MEDIUM (sheet-convention omission in K3's 620d LLL cascade; already covered at 4298d by K14)",
+        "description": "K3 ran LLL only on P_lim^+ (h_hat_max = 39.1385), omitting P_lim^- (K14 subsequently ran both sheets at 4298d).",
+        "w2_repair": "W2 independently ran the certified LLL cascade on P_lim^-, obtaining h_hat_max(neg) = 39.1255, strictly below h_hat_scan = 39.2 (margin +0.0745)."
+      },
+      {
+        "id": "BUG-H12-1",
+        "curve": "H_12",
+        "severity": "CRITICAL (non-rigorous c_inf in K8)",
+        "description": "K8 computed c_inf = 0.810193 using non-rigorous scipy.optimize.minimize rather than rigorous interval arithmetic.",
+        "w2_repair": "W2 wrote zero-shared-code C++ outward-rounded centered-form MVT interval branch-and-bound (audit2_c_inf_interval.cpp, eta=0.0879, 39830 boxes, 0 failed) certifying c_inf <= 0.8105184914 unconditionally."
+      },
+      {
+        "id": "BUG-H12-2",
+        "curve": "H_12",
+        "severity": "HIGH (overclaimed lambda0_certified and Hermite bound in K8)",
+        "description": "K8 claimed lambda0_certified = 0.6386386583 (= mu_1(G)) and hermite_index_upper_bound = 22.302135, which is invalid for B_K = 600 since ln(600) - c_f = 0.5117910094 < 0.6386386583.",
+        "w2_repair": "Recomputed true certified Hermite index bound from lambda0_cap = 0.5117910094: I_bound = 43.334530 (floor 43), still well below verified saturation ceiling ell <= 97 (all 24 odd primes 3..97 full rank 6; ell=2 closed by v144 2-descent + W2 Frobenius (6,)/(1,5) proof)."
+      },
+      {
+        "id": "BUG-H12-3",
+        "curve": "H_12",
+        "severity": "MEDIUM (sheet-convention omission in K8 and K15 LLL cascades)",
+        "description": "K8 (650d) and K15 (4368d) ran inhomogeneous LLL only on P_lim^+ (h_hat_max = 41.7841), omitting the Erdos negative sheet P_lim^- = -P_lim^+ - B_1.",
+        "w2_repair": "W2 independently ran the certified LLL cascade on P_lim^-, obtaining h_hat_max(neg) = 41.8064 (+0.0223 higher than K8's positive-sheet bound), still strictly below h_hat_scan = 42.5 (margin +0.6936). At M_0 = 10^1000, the B_1-shift transfers K15's bound to M_0 = 10^1000 - 1 on P_lim^-."
+      }
+    ]
+  },
+  "curves": {
+    "H_3_2": {
+      "raw_verdict": "BUGS_FOUND (2 bugs: K1 ell=2 gap, K3/K10 negative-sheet omission)",
+      "post_w2_repair_verdict": "PASS_UNCONDITIONAL",
+      "equation": "y^2 = 36*t^6 + 96*t^5 - 300*t^3 + 96*t + 81",
+      "discriminant": "-2^26 * 3^12 * 5^7 * 20789",
+      "rank": 5,
+      "torsion_triviality": {
+        "p1": 7, "order_p1": 143,
+        "p2": 11, "order_p2": 197,
+        "gcd": 1
+      },
+      "stoll_2002_bounds_w2": {
+        "kummer_scale": [2, 2, 1, 24],
+        "K_div": 1152,
+        "c_inf": 1.7661057888,
+        "c_inf_method": "W2 outward-rounded MVT interval B&B (eta=0.005, 171782 boxes, 0 failed)",
+        "c_p": {"2": 1.0012125941, "3": 0.5493061443, "5": 0.9656627475, "20789": 0.0},
+        "c_f_total": 4.2822872747,
+        "B_K": 200,
+        "lambda0_cap": 1.0160300918
+      },
+      "hermite_and_saturation_w2": {
+        "regulator_R_G": 0.445680338647,
+        "mu_1_G": 0.240310757150,
+        "mu_1_certified": 0.240310757150,
+        "I_bound_exact": 66.699673,
+        "I_bound_floor": 66,
+        "odd_primes_verified": "3..97 (24 primes, all rank 5)",
+        "ell_2_closure": "mod-p rank 4 (ker=<B_1>) + Frobenius (6,) at p=7 & (1,5) at p=11 + B_1+2G shortest vector h_hat/4=0.4658105 (B_K_req=115.36 < 200)"
+      },
+      "ellipsoid_and_lll_w2": {
+        "h_hat_max_pos": 32.8523,
+        "h_hat_max_neg_Erdos": 32.8728,
+        "h_hat_scan": 32.9,
+        "margin_neg": 0.0272,
+        "ellipsoid_pts_exact": 48763,
+        "ellipsoid_half_pts": 24382,
+        "small_v_checked": "0..500 (0 separated solutions; only non-separated v=9,u=10)",
+        "neg_sheet_violations_v_0_500": 0
+      }
+    },
+    "H_4": {
+      "raw_verdict": "PASS (1 minor stale JSON metadata typo in K11; 0 mathematical bugs)",
+      "post_w2_repair_verdict": "PASS_UNCONDITIONAL",
+      "equation": "y^2 = 9*t^6 + 64*t^5 - 200*t^3 + 64*t + 144",
+      "discriminant": "2^34 * 3^6 * 5^7 * 139 * 349",
+      "rank": 5,
+      "torsion_triviality": {
+        "p1": 7, "order_p1": 143,
+        "p2": 11, "order_p2": 197,
+        "gcd": 1
+      },
+      "stoll_2002_bounds_w2": {
+        "kummer_scale": [1, 2, 2, 16],
+        "K_div": 512,
+        "mod_K_vec": [2, 0, -1, 0],
+        "post_div": 9,
+        "c_inf": 1.3040076685,
+        "c_inf_method": "W2 outward-rounded MVT interval B&B (eta=0.02, 104182 boxes, 0 failed)",
+        "c_p": {"2": 0.8471798874, "3": 2.1972245773, "5": 0.9656627475, "139": 0.0, "349": 0.0},
+        "c_f_total": 5.3140748807,
+        "B_K": 360,
+        "lambda0_cap": 0.5720291508
+      },
+      "hermite_and_saturation_w2": {
+        "regulator_R_G": 0.336950779310,
+        "mu_1_G": 0.358295208420,
+        "mu_1_certified": 0.358295208420,
+        "I_bound_exact": 21.366123,
+        "I_bound_floor": 21,
+        "odd_primes_verified": "3..19 (7 primes, all rank 5)",
+        "ell_2_closure": "mod-p rank 4 (ker=<B_1>) + K11 B_1+2G shortest vector [-3,-2,-2,-2,0] h_hat/4=0.5684561348 (B_K_req=358.72 <= 360) + W2 Frobenius S_6 ((6,) p=7, (1,5) p=11, (1,1,1,1,2) p=37)"
+      },
+      "ellipsoid_and_lll_w2": {
+        "h_hat_max_pos": 34.8317,
+        "h_hat_max_neg_Erdos": 34.6345,
+        "h_hat_scan": 35.0,
+        "margin_neg": 0.3655,
+        "margin_pos": 0.1683,
+        "ellipsoid_pts_exact": 65691,
+        "ellipsoid_half_pts": 32846,
+        "small_v_checked": "0..500 (0 integer solutions)",
+        "neg_sheet_violations_v_0_500": 0
+      }
+    },
+    "H_6": {
+      "raw_verdict": "BUGS_FOUND (1 gap: K3 omitted negative sheet at 620d, though K14 ran both sheets at 4298d)",
+      "post_w2_repair_verdict": "PASS_UNCONDITIONAL",
+      "equation": "y^2 = 9*t^6 + 96*t^5 - 300*t^3 + 96*t + 324",
+      "discriminant": "2^26 * 3^12 * 5^7 * 7^2 * 71 * 2141",
+      "rank": 6,
+      "torsion_triviality": {
+        "p1": 11, "order_p1": 255,
+        "p2": 13, "order_p2": 301,
+        "gcd": 1
+      },
+      "stoll_2002_bounds_w2": {
+        "kummer_scale": [1, 1, 1, 12],
+        "K_div": 144,
+        "c_inf": 0.8512046159,
+        "c_inf_method": "W2 outward-rounded MVT interval B&B (eta=0.0778, 57596 boxes, 0 failed)",
+        "c_p": {"2": 1.2322616543, "3": 0.5493061443, "5": 0.9656627475, "7": 0.9729550745, "71": 0.0, "2141": 0.0},
+        "c_f_total": 4.5713902365,
+        "B_K": 150,
+        "lambda0_cap": 0.4392450576
+      },
+      "hermite_and_saturation_w2": {
+        "regulator_R_G": 1.856179836143,
+        "mu_1_G": 0.367143255586,
+        "mu_1_certified": 0.367143255586,
+        "I_bound_exact": 127.154789,
+        "I_bound_floor": 127,
+        "odd_primes_verified": "3..151 (35 primes, all rank 6)",
+        "ell_2_closure": "mod-p rank 5 (ker=<B_1>) + v144 Stoll 2-descent + W2 Frobenius S_6 ((6,) p=11, (1,5) p=13, (1,1,1,1,2) p=173)"
+      },
+      "ellipsoid_and_lll_w2": {
+        "h_hat_max_pos": 39.1385,
+        "h_hat_max_neg_Erdos": 39.1255,
+        "h_hat_scan": 39.2,
+        "margin_neg": 0.0745,
+        "margin_pos": 0.0615,
+        "ellipsoid_pts_exact": 228435,
+        "ellipsoid_half_pts": 114218,
+        "small_v_checked": "0..500 (0 separated solutions; only non-separated (0,1) and (2,4))",
+        "neg_sheet_violations_v_0_500": 0
+      }
+    },
+    "H_12": {
+      "raw_verdict": "BUGS_FOUND (3 bugs: K8 non-rigorous scipy c_inf, K8 overclaimed lambda0/Hermite bound, K8/K15 negative-sheet omission)",
+      "post_w2_repair_verdict": "PASS_UNCONDITIONAL",
+      "equation": "y^2 = 9*t^6 + 192*t^5 - 600*t^3 + 192*t + 1296",
+      "discriminant": "2^34 * 3^12 * 5^7 * 11^2 * 13^2 * 71 * 401",
+      "rank": 6,
+      "torsion_triviality": {
+        "p1": 7, "order_p1": 143,
+        "p2": 17, "order_p2": 483,
+        "gcd": 1
+      },
+      "stoll_2002_bounds_w2": {
+        "kummer_scale": [1, 2, 4, 48],
+        "K_div": 9216,
+        "c_inf": 0.8105184914,
+        "c_inf_method": "W2 outward-rounded MVT interval B&B REPAIR (eta=0.0879, 39830 boxes, 0 failed)",
+        "c_p": {
+          "2": 1.0782289475,
+          "3": 0.5493061443,
+          "5": 0.9656627475,
+          "11": 1.1989476364,
+          "13": 1.2824746787,
+          "71": 0.0,
+          "401": 0.0
+        },
+        "c_f_total": 5.8851386458,
+        "B_K": 600,
+        "lambda0_cap": 0.5117910094
+      },
+      "hermite_and_saturation_w2": {
+        "regulator_R_G": 1.581850271704,
+        "mu_1_G": 0.638638658310,
+        "mu_1_certified": 0.5117910094,
+        "I_bound_exact": 43.334530,
+        "I_bound_floor": 43,
+        "odd_primes_verified": "3..97 (24 primes, all rank 6)",
+        "ell_2_closure": "mod-p rank 5 (ker=<B_1>) + v144 Stoll 2-descent + W2 Frobenius ((6,) p=7, (1,5) p=23)"
+      },
+      "ellipsoid_and_lll_w2": {
+        "h_hat_max_pos": 41.7841,
+        "h_hat_max_neg_Erdos": 41.8064,
+        "h_hat_scan": 42.5,
+        "margin_neg": 0.6936,
+        "margin_pos": 0.7159,
+        "ellipsoid_pts_exact": 315057,
+        "ellipsoid_half_pts": 157529,
+        "small_v_checked": "0..500 (0 separated solutions; only non-separated (2,5))",
+        "neg_sheet_violations_v_0_500": 0
+      }
+    }
+  },
+  "verification_scripts": [
+    "audit1_kummer_and_stoll_models.py",
+    "audit2_c_inf_interval.cpp",
+    "audit3_padic_tree.cpp",
+    "audit3b_h12_p11_p13_bellman.cpp",
+    "audit4_hermite_and_saturation.py",
+    "audit5_ellipsoid_lll_smallv.py",
+    "audit6_negative_sheet_lll.py"
+  ]
+}

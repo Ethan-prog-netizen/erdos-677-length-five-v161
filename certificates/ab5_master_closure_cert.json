@@ -1,0 +1,163 @@
+{
+  "mission": "MISSION_AB5_H2_H43_Unconditional_Rank4_Closure",
+  "problem": "Erdos Problem #677 (k = 5, R in {2, 4/3})",
+  "date": "2026-12-10",
+  "status": "100_PERCENT_UNCONDITIONALLY_CLOSED",
+  "zero_hardcoded_paths_verified": true,
+  "curves": {
+    "H_2": {
+      "model": "y^2 = 36*t^0 + 32*t^1 + -100*t^3 + 32*t^5 + 9*t^6",
+      "rank": 4,
+      "torsion": "trivial",
+      "basis_labels": [
+        "B1 = [inf^- - inf^+]",
+        "B2 = [(2, 30) - inf^+]",
+        "B3 = [(-1, 9) - inf^+]",
+        "B4 = [(1, 3) - inf^+]"
+      ],
+      "regulator_R_G": "0.05024346888564055213937595759916503705824",
+      "lambda_min_H": "0.0653100071330457841102423732715",
+      "lambda_1_G": "0.37701661187311348096303142935772045",
+      "stoll_index_I_proved": 1,
+      "stoll_c_f_sharp_w_upper": 7.892700758179547,
+      "archimedean": {
+        "v_star": 30,
+        "t_vstar": 1.1483888365301809,
+        "C_t": 0.2791520656635628,
+        "Y_scaled_ub_at_vstar": -2.413847290439389,
+        "Y_strictly_negative_for_V_ge_vstar": true,
+        "sqrt_f_min_rig": 2.419945779026677,
+        "K_L2_exact": 0.1756843756393292,
+        "K_L2_safe": 0.175685,
+        "k3_expr": "-6*sgn*y1 + 18*x1**3 + 32*x1**2",
+        "c_naive": 4.4800313294638014,
+        "M_delta_L1": 778792385,
+        "c_diff_upper": 6.824418351183712,
+        "C_h_exact": 11.304449680647513,
+        "C_h_safe": 11.305,
+        "lambda_min_H": 0.06531000713304579,
+        "alpha_quad": 0.043540004755363855,
+        "thresh_L2_at_vstar": 0.00019520555555555555
+      },
+      "dual_gaudron_log10_M0_ceils": {
+        "gaudron_2006_propA1_2Theta": 622,
+        "gaudron_2006_thm31_2Theta": 1848,
+        "gaudron_2007_rebal_4Theta": 3402,
+        "gaudron_2007_std_4Theta": 9127
+      },
+      "richelot_agm_28000d": {
+        "target_dps": 28000,
+        "riemann_sym_log10": -28278.8,
+        "crosschecks_log10_err": {
+          "P_0": -28243.8,
+          "P_m2": -28251.7,
+          "P_m4": -28238.9
+        },
+        "total_sec": 86.01
+      },
+      "exact_rational_gs_lll": {
+        "M0_crushed": "10^9135",
+        "neg_M_final": 26,
+        "pos_M_final": 26,
+        "all_exact_checks_passed": true,
+        "total_time_s": 237.607
+      },
+      "final_verification": {
+        "neg_box_points": 52200625,
+        "pos_box_points": 52200625,
+        "neg_height_ellipsoid_survivors": 0,
+        "pos_height_ellipsoid_survivors": 0,
+        "direct_small_v_0_to_500_all": [
+          {
+            "u_orig": 5,
+            "v_orig": 4,
+            "U_center": 8,
+            "V_center": 7,
+            "t_ratio": "8/7",
+            "gap_u_minus_v": 1,
+            "separated_ge_5": false
+          }
+        ],
+        "unconditional_separated_window_solutions": [],
+        "verdict": "UNCONDITIONAL_ZERO_SEPARATED_SOLUTIONS_CERTIFIED"
+      }
+    },
+    "H_{4/3}": {
+      "model": "y^2 = 144*t^0 + 192*t^1 + -600*t^3 + 192*t^5 + 81*t^6",
+      "rank": 4,
+      "torsion": "trivial",
+      "basis_labels": [
+        "B1 = G_0 = (1/2)[inf^+ - inf^-]",
+        "B2 = [(-2, 60) - inf^+]",
+        "B3 = [(-1, 21) - inf^+]",
+        "B4 = [(2, 84) - inf^+]"
+      ],
+      "regulator_R_G": "0.03259921082730339723749105611924910112397",
+      "lambda_min_H": "0.0254664864242872950742021852288",
+      "lambda_1_G": "0.40083645492077270173989689716598192",
+      "stoll_index_I_proved": 1,
+      "stoll_c_f_sharp_w_upper": 10.479579720775787,
+      "archimedean": {
+        "v_star": 30,
+        "t_vstar": 1.05909571535436,
+        "C_t": 0.11553477514817943,
+        "Y_scaled_ub_at_vstar": -0.7222208057312868,
+        "Y_strictly_negative_for_V_ge_vstar": true,
+        "sqrt_f_min_rig": 2.1730704809859933,
+        "K_L2_exact": 0.07744742999935722,
+        "K_L2_safe": 0.077448,
+        "k3_expr": "-18*sgn*y1 + 162*x1**3 + 192*x1**2",
+        "c_naive": 6.151500896990422,
+        "M_delta_L1": 840895987969,
+        "c_diff_upper": 9.152577937552804,
+        "C_h_exact": 15.304078834543224,
+        "C_h_safe": 15.305,
+        "lambda_min_H": 0.025466486424287296,
+        "alpha_quad": 0.01697765761619153,
+        "thresh_L2_at_vstar": 8.605333333333333e-05
+      },
+      "dual_gaudron_log10_M0_ceils": {
+        "gaudron_2006_propA1_2Theta": 623,
+        "gaudron_2006_thm31_2Theta": 1849,
+        "gaudron_2007_rebal_4Theta": 3402,
+        "gaudron_2007_std_4Theta": 9127
+      },
+      "richelot_agm_28000d": {
+        "target_dps": 28000,
+        "riemann_sym_log10": -28277.9,
+        "crosschecks_log10_err": {
+          "P_1": -28248.4,
+          "P_0": -28248.5,
+          "P_6": -28249.1
+        },
+        "total_sec": 71.2249
+      },
+      "exact_rational_gs_lll": {
+        "M0_crushed": "10^9135",
+        "neg_M_final": 44,
+        "pos_M_final": 44,
+        "all_exact_checks_passed": true,
+        "total_time_s": 250.639
+      },
+      "final_verification": {
+        "neg_box_points": 74805201,
+        "pos_box_points": 74805201,
+        "neg_height_ellipsoid_survivors": 0,
+        "pos_height_ellipsoid_survivors": 0,
+        "direct_small_v_0_to_500_all": [
+          {
+            "u_orig": 15,
+            "v_orig": 14,
+            "U_center": 18,
+            "V_center": 17,
+            "t_ratio": "18/17",
+            "gap_u_minus_v": 1,
+            "separated_ge_5": false
+          }
+        ],
+        "unconditional_separated_window_solutions": [],
+        "verdict": "UNCONDITIONAL_ZERO_SEPARATED_SOLUTIONS_CERTIFIED"
+      }
+    }
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "H_2": {
+    "curve": "H_2",
+    "torsion_trivial": true,
+    "torsion_witnesses": [
+      {
+        "p": 7,
+        "ord_J": 143
+      },
+      {
+        "p": 11,
+        "ord_J": 255
+      }
+    ],
+    "prime_saturation": {
+      "2": {
+        "ell": 2,
+        "rank_F_ell": 3,
+        "witnesses": [
+          {
+            "p": 29,
+            "ord_J": 1038,
+            "cofactor": 519,
+            "row_F_ell": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "p": 71,
+            "ord_J": 5782,
+            "cofactor": 2891,
+            "row_F_ell": [
+              0,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "p": 101,
+            "ord_J": 8942,
+            "cofactor": 4471,
+            "row_F_ell": [
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "certified": true,
+        "b1_non_divisibility_proof": {
+          "weierstrass_halves_sextic_irred": true,
+          "generic_deg2_halves_poly_degree": 10,
+          "generic_deg2_halves_poly_irred": true,
+          "total_bar_Q_halves_accounted": 16,
+          "rational_halves": 0,
+          "conclusion": "[inf^- - inf^+] notin 2*J(H_2)(Q) (unconditional)"
+        }
+      },
+      "3": {
+        "ell": 3,
+        "rank_F_ell": 4,
+        "witnesses": [
+          {
+            "p": 11,
+            "ord_J": 255,
+            "cofactor": 85,
+            "row_F_ell": [
+              1,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "p": 17,
+            "ord_J": 372,
+            "cofactor": 124,
+            "row_F_ell": [
+              1,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 29,
+            "ord_J": 1038,
+            "cofactor": 346,
+            "row_F_ell": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "p": 61,
+            "ord_J": 3048,
+            "cofactor": 1016,
+            "row_F_ell": [
+              1,
+              0,
+              1,
+              0
+            ]
+          }
+        ],
+        "certified": true
+      },
+      "5": {
+        "ell": 5,
+        "rank_F_ell": 4,
+        "witnesses": [
+          {
+            "p": 11,
+            "ord_J": 255,
+            "cofactor": 51,
+            "row_F_ell": [
+              1,
+              3,
+              2,
+              4
+            ]
+          },
+          {
+            "p": 47,
+            "ord_J": 2795,
+            "cofactor": 559,
+            "row_F_ell": [
+              1,
+              2,
+              2,
+              3
+            ]
+          },
+          {
+            "p": 73,
+            "ord_J": 6470,
+            "cofactor": 1294,
+            "row_F_ell": [
+              1,
+              3,
+              2,
+              1
+            ]
+          },
+          {
+            "p": 83,
+            "ord_J": 7335,
+            "cofactor": 1467,
+            "row_F_ell": [
+              1,
+              4,
+              3,
+              3
+            ]
+          }
+        ],
+        "certified": true
+      }
+    },
+    "elapsed_s": 17.08
+  },
+  "H_{4/3}": {
+    "curve": "H_{4/3}",
+    "torsion_trivial": true,
+    "torsion_witnesses": [
+      {
+        "p": 11,
+        "ord_J": 255
+      },
+      {
+        "p": 13,
+        "ord_J": 320
+      },
+      {
+        "p": 17,
+        "ord_J": 483
+      }
+    ],
+    "prime_saturation": {
+      "2": {
+        "ell": 2,
+        "rank_F_ell": 4,
+        "witnesses": [
+          {
+            "p": 19,
+            "ord_J": 478,
+            "cofactor": 239,
+            "row_F_ell": [
+              1,
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "p": 31,
+            "ord_J": 898,
+            "cofactor": 449,
+            "row_F_ell": [
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "p": 43,
+            "ord_J": 2426,
+            "cofactor": 1213,
+            "row_F_ell": [
+              1,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "p": 61,
+            "ord_J": 3702,
+            "cofactor": 1851,
+            "row_F_ell": [
+              1,
+              0,
+              1,
+              1
+            ]
+          }
+        ],
+        "certified": true
+      },
+      "3": {
+        "ell": 3,
+        "rank_F_ell": 4,
+        "witnesses": [
+          {
+            "p": 11,
+            "ord_J": 255,
+            "cofactor": 85,
+            "row_F_ell": [
+              1,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "p": 17,
+            "ord_J": 483,
+            "cofactor": 161,
+            "row_F_ell": [
+              1,
+              1,
+              2,
+              1
+            ]
+          },
+          {
+            "p": 23,
+            "ord_J": 705,
+            "cofactor": 235,
+            "row_F_ell": [
+              0,
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "p": 59,
+            "ord_J": 3723,
+            "cofactor": 1241,
+            "row_F_ell": [
+              0,
+              1,
+              0,
+              2
+            ]
+          }
+        ],
+        "certified": true
+      },
+      "5": {
+        "ell": 5,
+        "rank_F_ell": 4,
+        "witnesses": [
+          {
+            "p": 11,
+            "ord_J": 255,
+            "cofactor": 51,
+            "row_F_ell": [
+              1,
+              3,
+              1,
+              2
+            ]
+          },
+          {
+            "p": 13,
+            "ord_J": 320,
+            "cofactor": 64,
+            "row_F_ell": [
+              0,
+              0,
+              1,
+              3
+            ]
+          },
+          {
+            "p": 23,
+            "ord_J": 705,
+            "cofactor": 141,
+            "row_F_ell": [
+              1,
+              1,
+              4,
+              2
+            ]
+          },
+          {
+            "p": 73,
+            "ord_J": 4810,
+            "cofactor": 962,
+            "row_F_ell": [
+              1,
+              0,
+              3,
+              3
+            ]
+          }
+        ],
+        "certified": true
+      }
+    },
+    "elapsed_s": 15.69
+  }
+}

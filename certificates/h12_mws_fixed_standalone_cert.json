@@ -1,0 +1,222 @@
+{
+  "mission": "AB1 (EPAD wdet6u Emergency Repair: 0/0 Removable-Singularity Fix & Standalone Reproducible MWS)",
+  "date": "2026-12-10",
+  "curve": {
+    "name": "H_12",
+    "equation": "y^2 = 9*t^6 + 192*t^5 - 600*t^3 + 192*t + 1296",
+    "F_coeffs_ascending": [
+      1296,
+      192,
+      0,
+      -600,
+      0,
+      192,
+      9
+    ],
+    "discriminant_factorization": "2^34 * 3^12 * 5^7 * 11^2 * 13^2 * 71 * 401",
+    "rank": 6,
+    "torsion_order": 1,
+    "unconditional_saturation_index": 1,
+    "saturation_bound": 97,
+    "basis": [
+      "B1 = [inf_+ - inf_-]",
+      "B2 = [(-1, 39) - inf_+]",
+      "B3 = [(1, 33) - inf_+]",
+      "B4 = [(-2, 12) - inf_+]",
+      "B5 = [(2, 60) - inf_+]",
+      "B6 = [(-1/2, 285/8) - inf_+]"
+    ]
+  },
+  "bug_diagnosis": {
+    "root_cause": "When t^5 == R (mod p) and y == -5*(t^3 - R) (mod p), the rational formula v^2 = (5*(t^3 - R) + y)/(2*(t^5 - R)) is 0/0. By exact algebraic cancellation (5*(t^3 - R) - y)*v^2 = 8*(t - R), the regular limit is v^2 = 8*(t - R)/(5*(t^3 - R) - y) = 4*(t - R)/(5*(t^3 - R)). The buggy v150/v151 code computed 4*(t - R)/(5*(t^3 - R) - y) = 4*(t - R)/(10*(t^3 - R)) = (1/2)*v^2, omitting a factor of 2. Whenever (2/p) = -1 (i.e. p == 3, 5 mod 8), this inverted the quadratic residuosity test.",
+    "referee_witness_verified": {
+      "p": 733,
+      "u": 300,
+      "v": 26,
+      "F_u_mod_p": 691,
+      "12_F_v_mod_p": 691,
+      "Fp_u_mod_p": 519,
+      "Fp_v_mod_p": 245,
+      "t": 519,
+      "t5_mod_p": 12,
+      "y": 730,
+      "v2_true": 676,
+      "v2_buggy": 338,
+      "v2_fixed": 676,
+      "included_after_fix": true
+    },
+    "good_primes_affected_in_point_set": {
+      "omitted_valid_points": 26,
+      "omitted_primes_count": 22,
+      "falsely_included_points": 29,
+      "falsely_included_primes_count": 23
+    },
+    "good_primes_affected_in_quotient_J_mod_B": {
+      "changed_primes_count": 17,
+      "restored_residue_classes": 14,
+      "false_residue_classes_removed": 7,
+      "referee_5_primes_all_restored": [
+        37,
+        83,
+        389,
+        733,
+        1867
+      ],
+      "additional_primes_with_restored_classes": [
+        1373,
+        2971,
+        3907,
+        5653,
+        6763,
+        7027,
+        8117,
+        13171
+      ]
+    },
+    "bad_primes_affected_caught_in_audit": {
+      "p11_neron_fiber": {
+        "old_size": 19,
+        "fixed_size": 18,
+        "restored": [
+          [
+            0,
+            2
+          ],
+          [
+            128,
+            1
+          ]
+        ],
+        "false_removed": [
+          [
+            2,
+            2
+          ],
+          [
+            37,
+            0
+          ],
+          [
+            114,
+            0
+          ]
+        ]
+      },
+      "p13_neron_fiber": {
+        "old_size": 16,
+        "fixed_size": 17,
+        "restored": [
+          231
+        ],
+        "false_removed": []
+      },
+      "p71_neron_fiber": "unaffected (no root of t^5 == 12 mod 71)",
+      "p401_neron_fiber": "unaffected (no root of t^5 == 12 mod 401)",
+      "p3_unimodular_log": "unaffected (no v^2 formula used)",
+      "p5_unimodular_log": "unaffected (t^5 - 12 never vanishes in Z_5 since (2+5k)^5 == 7 != 12 mod 25)"
+    }
+  },
+  "affine_cross_check": {
+    "good_primes_checked": 151,
+    "mismatches": 0,
+    "total_smooth_affine_uv_witnesses": 671064,
+    "total_t5_eq_12_witnesses": 130
+  },
+  "positive_controls": {
+    "rational_v2_points_checked": 14,
+    "good_primes_false_negatives": "0 / 2114",
+    "integral_v2_points_p11_p13_false_negatives": "0 / 24"
+  },
+  "live_unconditional_closure_fixed": {
+    "standalone_verifier": "verify_h12_mws_standalone.py (zero external files)",
+    "B_close": 44324280,
+    "B_close_factorization": "2^3 * 3^3 * 5 * 7 * 11 * 13 * 41",
+    "bfs_parents_at_B24": 126720,
+    "peak_live_cosets_half_space": 198179825,
+    "peak_live_cosets_half_space_log10": 8.2971,
+    "peak_step": 7,
+    "peak_B": 1512,
+    "step10_survivors_half_space": 21301,
+    "final_surviving_cosets": 0,
+    "dfs_secs": 6805.632,
+    "steps": [
+      {
+        "step": 1,
+        "ell": 2,
+        "B": 2,
+        "surviving_cosets_half_space": 4,
+        "surviving_cosets_full_space": 4
+      },
+      {
+        "step": 2,
+        "ell": 2,
+        "B": 4,
+        "surviving_cosets_half_space": 96,
+        "surviving_cosets_full_space": 96
+      },
+      {
+        "step": 3,
+        "ell": 2,
+        "B": 8,
+        "surviving_cosets_half_space": 2560,
+        "surviving_cosets_full_space": 5120
+      },
+      {
+        "step": 4,
+        "ell": 3,
+        "B": 24,
+        "surviving_cosets_half_space": 126720,
+        "surviving_cosets_full_space": 253440
+      },
+      {
+        "step": 5,
+        "ell": 3,
+        "B": 72,
+        "surviving_cosets_half_space": 2609280,
+        "surviving_cosets_full_space": 5218560
+      },
+      {
+        "step": 6,
+        "ell": 7,
+        "B": 504,
+        "surviving_cosets_half_space": 134389315,
+        "surviving_cosets_full_space": 268778630
+      },
+      {
+        "step": 7,
+        "ell": 3,
+        "B": 1512,
+        "surviving_cosets_half_space": 198179825,
+        "surviving_cosets_full_space": 396359650
+      },
+      {
+        "step": 8,
+        "ell": 5,
+        "B": 7560,
+        "surviving_cosets_half_space": 153962004,
+        "surviving_cosets_full_space": 307924008
+      },
+      {
+        "step": 9,
+        "ell": 13,
+        "B": 98280,
+        "surviving_cosets_half_space": 41283289,
+        "surviving_cosets_full_space": 82566578
+      },
+      {
+        "step": 10,
+        "ell": 11,
+        "B": 1081080,
+        "surviving_cosets_half_space": 21301,
+        "surviving_cosets_full_space": 42602
+      },
+      {
+        "step": 11,
+        "ell": 41,
+        "B": 44324280,
+        "surviving_cosets_half_space": 0,
+        "surviving_cosets_full_space": 0
+      }
+    ]
+  }
+}

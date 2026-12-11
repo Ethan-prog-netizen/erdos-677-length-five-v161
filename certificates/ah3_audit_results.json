@@ -1,0 +1,269 @@
+{
+  "mission": "AH3_k5_local_collapse_audit",
+  "date": "2026-12-10",
+  "overall_verdict": {
+    "mathematical_theorems": "VERIFIED_UNCONDITIONAL_EXACT",
+    "imported_gp_scripts": "PARTIAL_OVERCLAIM_AND_INCOMPLETE_CODE",
+    "summary": "The claimed 3-adic and 2-adic collapse theorems are 100% mathematically sound and verified unconditionally from first principles (exact idealstar/ideallog mod pr2^13 and pr3^1, exhaustive mod 2^10 and mod 3^6 original-equation enumeration, 3-adic root-neighborhood checks, and 0/0 boundary checks). However, the imported PARI/GP scripts themselves do NOT verify these collapse theorems: erdos677_pkg/README.md falsely attributes the 2-/3-adic collapse and coset reductions to the 19-line verify_k5_invariants.gp, and selmer_H12_v2.gp is unfinished (leaves 2-/3-adic images as a TODO and adds a redundant real-sign row already implied by positive norm)."
+  },
+  "imported_scripts_audit": {
+    "verify_k5_invariants.gp": {
+      "status": "PASS_INVARIANTS_ONLY_README_OVERCLAIM",
+      "exit_code": 0,
+      "elapsed_sec": 241.322,
+      "bnfcertify_all_four": true,
+      "findings": [
+        "Unconditionally certifies (bnfcertify = 1) Cl(L_R) for R in {12, 6, 4, 3/2}: Cl = [], [], [2], [12]; Gal = S6 for all four; p=2 splitting = [[6,1]] (totally ramified) for all four.",
+        "HOSTILE AUDIT CATCH: erdos677_pkg/README.md line 19 claims verify_k5_invariants.gp verifies the 2-adic and 3-adic local collapse theorems and coset reductions (2/32, 4/32, 3/16, 1/16, 4/32). In reality, the 19-line script performs ZERO local Kummer-map computations, ZERO coset enumeration, and ZERO Erdos-admissibility checks."
+      ]
+    },
+    "wall1_k5_certify_K6.gp": {
+      "status": "PASS_CLEAN",
+      "exit_code": 0,
+      "elapsed_sec": 248.961,
+      "bnfcertify_all_four": true,
+      "discriminants": {
+        "H_4": "2^8 * 5^5 * 139 * 349",
+        "H_3_2": "-1 * 2^8 * 3^2 * 5^5 * 20789",
+        "H_6": "2^8 * 3^2 * 5^5 * 71 * 2141",
+        "H_12": "2^8 * 3^2 * 5^5 * 71 * 401"
+      }
+    },
+    "check_h12.gp": {
+      "status": "PASS_DIAGNOSTIC_UNCONDITIONAL_MISSING_CERTIFY",
+      "exit_code": 0,
+      "elapsed_sec": 0.229,
+      "findings": [
+        "Verifies monic model F(3x) == 81*f0(x) and counts affine points on C_12^(5)(F_p) for p in [2..23].",
+        "Calls bnfinit(F, 1) without bnfcertify(K) (GRH-conditional standalone, though certified by verify_k5_invariants.gp)."
+      ]
+    },
+    "selmer_H12.gp": {
+      "status": "PASS_DIAGNOSTIC_NO_LOCAL_COLLAPSE",
+      "exit_code": 0,
+      "elapsed_sec": 0.467,
+      "findings": [
+        "Computes dim(K(S,2)_1) = 9 using hardcoded base_p = [-1, 2, 3, 5, 11, 13, 71, 401] (11 and 13 come from the polynomial index [O_K : Z[theta]]).",
+        "Prints odd-valuation primes of a - b*theta for 14 known points; performs no 2-adic or 3-adic collapse verification."
+      ]
+    },
+    "selmer_H12_v2.gp": {
+      "status": "BUG_REDUNDANT_CONSTRAINT_AND_UNFINISHED",
+      "exit_code": 0,
+      "elapsed_sec": 0.363,
+      "findings": [
+        "BUG: Adds M_real enforcing equal signs at the two real embeddings of K (signature [2,2]), expecting to cut dim(K(S,2)_1) = 9, but dim remains 9 because nfeltnorm(K, x) > 0 (M_norm[1,]) already forces sigma_1(x)*sigma_2(x) > 0.",
+        "INCOMPLETE: Line 42 TODO ('Compute 2-adic and 3-adic and real images of all 512 elements!') is never implemented."
+      ]
+    }
+  },
+  "curves_verified_collapse": {
+    "H_12": {
+      "R": "12",
+      "subcases": [
+        {
+          "name": "12 (unique)",
+          "g_u": 24,
+          "g_v": 2,
+          "u_mod12": [2, 10],
+          "v_mod12": [3, 9],
+          "v2_t_forced": "= 1",
+          "v3_t_forced": "<= -1",
+          "t5_eq_R_Q2": false,
+          "t5_eq_R_Q3": false
+        }
+      ],
+      "p2_collapse": {
+        "v_pr2_theta": 4,
+        "target": "delta_2(2) != 0",
+        "single_class_verified": true,
+        "coset_factor": 4
+      },
+      "p3_collapse": {
+        "target": "0 (trivial)",
+        "near_theta_inf_verified_zero": true,
+        "missed_cases": "NONE (v_3(R)=1 forces 3 nmid u and 3 | v)",
+        "coset_factor": 4
+      },
+      "cosets_total": 32,
+      "cosets_after_p2": 8,
+      "cosets_after_p3": 8,
+      "cosets_after_p2_and_p3": 2,
+      "reduction_factor": 16.0,
+      "eliminated_fraction": "30/32 (93.75%)",
+      "surviving_cosets_known_pts": [
+        {"mask": "10100", "known_pts": []},
+        {"mask": "10111", "known_pts": ["-34/21", "38/27"]}
+      ]
+    },
+    "H_6": {
+      "R": "6",
+      "subcases": [
+        {
+          "name": "6A",
+          "g_u": 24,
+          "g_v": 4,
+          "u_mod12": [2, 10],
+          "v_mod12": [0],
+          "v2_t_forced": "<= -2",
+          "v3_t_forced": "<= -1",
+          "t5_eq_R_Q2": false,
+          "t5_eq_R_Q3": false
+        },
+        {
+          "name": "6B",
+          "g_u": 12,
+          "g_v": 2,
+          "u_mod12": [4, 8],
+          "v_mod12": [3, 9],
+          "v2_t_forced": ">= 2",
+          "v3_t_forced": "<= -1",
+          "t5_eq_R_Q2": false,
+          "t5_eq_R_Q3": false
+        }
+      ],
+      "p2_collapse": {
+        "v_pr2_theta": 2,
+        "target": "0 (trivial)",
+        "single_class_verified": true,
+        "coset_factor": 2
+      },
+      "p3_collapse": {
+        "target": "0 (trivial)",
+        "near_theta_inf_verified_zero": true,
+        "missed_cases": "NONE (v_3(R)=1 forces 3 nmid u and 3 | v)",
+        "coset_factor": 4
+      },
+      "cosets_total": 32,
+      "cosets_after_p2": 16,
+      "cosets_after_p3": 8,
+      "cosets_after_p2_and_p3": 4,
+      "reduction_factor": 8.0,
+      "eliminated_fraction": "28/32 (87.50%)",
+      "surviving_cosets_known_pts": [
+        {"mask": "00000", "known_pts": ["inf", "0"]},
+        {"mask": "10010", "known_pts": []},
+        {"mask": "11101", "known_pts": ["4/3", "-16/9"]},
+        {"mask": "01111", "known_pts": ["6", "-3/10"]}
+      ]
+    },
+    "H_4": {
+      "R": "4",
+      "subcases": [
+        {
+          "name": "4A",
+          "g_u": 24,
+          "g_v": 6,
+          "u_mod12": [2, 10],
+          "v_mod12": [1, 5, 7, 11],
+          "v2_t_forced": "= 1",
+          "v3_t_forced": "= 0 (t mod 9 in {1,2,4,5,7,8})",
+          "t5_eq_R_Q2": false,
+          "t5_eq_R_Q3": true,
+          "t5_eq_R_Q3_note": "4^(1/5) == 7 mod 9 is in Case 4A, f_4(4^(1/5)) != 0 is a Q_3-square, and its delta_3 class is already inside the 4-class Case 4A image."
+        },
+        {
+          "name": "4B",
+          "g_u": 8,
+          "g_v": 2,
+          "u_mod12": [6],
+          "v_mod12": [3, 9],
+          "v2_t_forced": "= 1",
+          "v3_t_forced": "= 0 AND t == 4 mod 9",
+          "t5_eq_R_Q2": false,
+          "t5_eq_R_Q3": false,
+          "case_4B_unramified_quad_proof": "Q_2(1+3z)/9 = z^2 + 216z + 144 has roots alpha = 1 + 9w (w^2 = -1 mod 3), so for all t = 4 + 9k, t - alpha = 3(1 + 3(k-w)) = 3 * square in Q_9^*, fixing delta_3(t) unconditionally to a single class."
+        }
+      ],
+      "p2_collapse": {
+        "v_pr2_theta": 4,
+        "target": "delta_2(2) != 0",
+        "single_class_verified": true,
+        "coset_factor": 4
+      },
+      "p3_collapse": {
+        "case_4A_classes": 4,
+        "case_4B_classes": 1,
+        "coset_factor_4A": 1.333333,
+        "coset_factor_4B": 4
+      },
+      "cosets_total": 16,
+      "cosets_after_p2": 4,
+      "cosets_after_p3_4A": 8,
+      "cosets_after_p2_and_p3_4A": 3,
+      "cosets_after_p2_and_p3_4B": 1,
+      "reduction_factor_4A": 5.333333,
+      "reduction_factor_4B": 16.0,
+      "eliminated_fraction_4A": "13/16 (81.25%)",
+      "eliminated_fraction_4B": "15/16 (93.75%)",
+      "surviving_cosets_known_pts": [
+        {"mask": "0100", "case_4B": true, "known_pts": ["-2", "-34/5", "14/11"]},
+        {"mask": "1110", "case_4B": false, "known_pts": ["2/7", "-34/43"]},
+        {"mask": "1111", "case_4B": false, "known_pts": ["2", "-38/5"]}
+      ]
+    },
+    "H_3_2": {
+      "R": "3/2",
+      "subcases": [
+        {
+          "name": "(3/2)A",
+          "g_u": 6,
+          "g_v": 4,
+          "u_mod12": [1, 5, 7, 11],
+          "v_mod12": [0],
+          "v2_t_forced": "<= -2",
+          "v3_t_forced": "<= -1",
+          "t5_eq_R_Q2": false,
+          "t5_eq_R_Q3": false
+        },
+        {
+          "name": "(3/2)B",
+          "g_u": 12,
+          "g_v": 8,
+          "u_mod12": [4, 8],
+          "v_mod12": [6],
+          "v2_t_forced": ">= 2 (v_2(t)=1 impossible because v_2(3 F_5(v)) >= 6 forces v_2(u) >= 3)",
+          "v3_t_forced": "<= -1",
+          "t5_eq_R_Q2": false,
+          "t5_eq_R_Q3": false
+        }
+      ],
+      "p2_collapse": {
+        "v_pr2_theta": -2,
+        "target": "0 (trivial)",
+        "single_class_verified": true,
+        "coset_factor": 2
+      },
+      "p3_collapse": {
+        "target": "0 (trivial)",
+        "near_theta_inf_verified_zero": true,
+        "missed_cases": "NONE (v_3(R)=1 forces 3 nmid u and 3 | v)",
+        "coset_factor": 4
+      },
+      "cosets_total_rank4_ratpts": 16,
+      "cosets_after_p2_rank4": 8,
+      "cosets_after_p3_rank4": 4,
+      "cosets_after_p2_and_p3_rank4": 2,
+      "cosets_total_rank5_full_J": 32,
+      "cosets_after_p2_and_p3_rank5": 4,
+      "reduction_factor": 8.0,
+      "eliminated_fraction": "28/32 (87.50%)",
+      "surviving_cosets_rank4_known_pts": [
+        {"mask": "0000", "known_pts": ["inf", "0", "13/12"]},
+        {"mask": "1011", "known_pts": ["3/2"]}
+      ]
+    }
+  },
+  "pipeline_integration_speedup": {
+    "mws_and_2cover_coset_speedup": {
+      "H_12": "16x (32 -> 2; 30/32 eliminated; 4 bits saved)",
+      "H_6": "8x (32 -> 4; 28/32 eliminated; 3 bits saved)",
+      "H_4_full": "5.33x (16 -> 3; 13/16 eliminated; 2.42 bits saved)",
+      "H_4_case_4B": "16x (16 -> 1; 15/16 eliminated; 4 bits saved)",
+      "H_3_2": "8x (32 -> 4 [16 -> 2 on rank-4 rat-pt subgroup]; 28/32 eliminated; 3 bits saved)",
+      "aggregate_all_4_curves": "8.62x (112 -> 13 cosets overall)"
+    },
+    "gaudron_remond_bound_impact": "NONE (global Gaudron-Remond N_GR depends on rank r, Faltings height h_F(J), and generator heights, not mod-2 cosets).",
+    "lll_impact": "Negligible threshold shift (~0.2-0.25 digits from 2^r lattice covolume scaling, dwarfed by our 90+ orders of magnitude margin below the 10^100 Lean CF cutoff), but 5.33x-16x fewer per-coset inhomogeneous LLL / Chabauty / MWS instances."
+  }
+}

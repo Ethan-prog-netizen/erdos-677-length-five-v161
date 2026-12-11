@@ -1,0 +1,186 @@
+{
+  "wave": "v152",
+  "agent": "Wall-1 Kill Agent W7 (Hostile Referee Audit of K18 & K19)",
+  "problem": "Erdos Problem #677 (k = 5)",
+  "author": "Ethan Cheung (@Ethan-prog-netizen)",
+  "date": "2026-12-09",
+  "overall_verdict": "BUGS FOUND (K18: FAIL — CRITICAL MATHEMATICAL BUGS; K19: CONDITIONAL PASS WITH AUDITABILITY & INTERFACE DEFECTS)",
+  "verdict_by_agent": {
+    "K18_H3_31k_kill": "FAIL — 2 CRITICAL MATHEMATICAL BUGS + 1 AUDITABILITY DEFECT",
+    "K19_H32_H4_47k_kill": "CONDITIONAL PASS — MATHEMATICAL BRIDGE HOLDS, BUT 1 INTERFACE BUG (zB_orig vs zB_red) + 2 AUDITABILITY DEFECTS"
+  },
+  "mathematical_soundness_of_exact_gs_inequality": {
+    "core_identity": "For a full-rank d x d integer basis B_red with Gram matrix G = B_red^T B_red (column convention) or B_red B_red^T (row convention), leading principal minors D_1..D_d, Delta = det(B_red) (so D_d = Delta^2), and Cramer integer N_d = det(B_red with d-th vector replaced by y), the inhomogeneous L2 distance satisfies ||B_red x - y||_2 >= (r_min / |Delta|) * sqrt(D_d / D_{d-1}) = r_min / sqrt(D_{d-1}), where r_min = min(|N_d| mod |Delta|, |Delta| - (|N_d| mod |Delta|)).",
+    "core_identity_verdict": "SOUND (EXACT ALGEBRAIC IDENTITY)",
+    "rounding_and_truncation_margin": {
+      "K18_H3": {
+        "exact_cm_sum": 3.007652,
+        "k18_cm_used": 4,
+        "exact_c0_neg": 0.982282,
+        "exact_c0_pos": 0.482422,
+        "k18_c0_used": 3,
+        "aj_truncation_per_coord": "< 10^(-878) * M_0 (since 31838 - 30960 = 878 guard digits)",
+        "slack_from_cm": "0.496 * M_0 >> 10^(-878) * M_0",
+        "verdict": "SOUND & CONSERVATIVE"
+      },
+      "K19_H32_H4": {
+        "H32_exact_cm_sum_orig": 2.139576,
+        "H32_k19_cm_sum_used_red": 3.614937,
+        "H32_exact_c0": 0.341589,
+        "H4_exact_cm_sum_orig": 2.725255,
+        "H4_k19_cm_sum_used_red": 3.172599,
+        "H4_exact_c0_pos": 0.321384,
+        "H4_exact_c0_neg": 1.049698,
+        "k19_c0_assumed": 2.0,
+        "aj_truncation_per_coord": "< 10^(-442) * M_0 (since 47442 - 47000 = 442 guard digits)",
+        "slack_from_cm": "> 0.22 * M_0 >> 10^(-442) * M_0",
+        "verdict": "SOUND & CONSERVATIVE (fortuitously strengthened by zB_orig vs zB_red mismatch)"
+      }
+    }
+  },
+  "critical_bugs_found": [
+    {
+      "id": "BUG-K18-1",
+      "severity": "CRITICAL (INVALIDATES K18 CASCADE & PROPAGATES TO K12)",
+      "target": "K18 (wave_v150/k18_h3_31k_kill/h3_lll_cert_31k.cpp line 601, h3_kill10300_cert.json) and K12 (h3_lll_gmp.cpp)",
+      "summary": "Wrong Astra exponent (1/v^3 instead of true 1/v^2) -> wrong height-to-M factor (1.0 instead of 1.5), creating an uncertified gap in the LLL cascade.",
+      "details": {
+        "first_principles_check": "On H_3 (R = 3), U^5 - 5 U^3 + 4 U = 3(V^5 - 5 V^3 + 4 V) gives |t - 3^(1/5)| * V^2 -> 0.442990, |dz_0| * V^2 -> 0.083049 <= 0.083738 = K_{3,0}, and |dz_1| * V^2 -> 0.103457 <= 0.104314 = K_{3,1}. The subscript '3' in K_{3,0}, K_{3,1} is R = 3, NOT exponent v^3! Thus ||z(P) - z(P_lim)||_2 <= K_L2 / V^2 (NOT K_L2 / V^3), so 3*ln(V) <= 1.5 * ln(K_L2 / L_lower), giving h_hat <= 1.5 * ln(K_L2 / L_lower) + C_h (factor 1.5, matching K3/K10/K11/K14/K19).",
+        "stage1_true_output": {
+          "k18_claimed_1x": {"h_max": 47537.83, "M_out": 1063},
+          "true_1p5x": {"h_max": 71300.54, "M_out": 1301},
+          "uncertified_gap": "1063 < ||n||_inf <= 1301"
+        },
+        "stage2_failure_at_true_M_in": {
+          "M_in_tested": 1301,
+          "S_round": 5208,
+          "exact_gs_ineq_with_exported_Qlow": false,
+          "lhs_over_rhs_ratio": 0.999719,
+          "stage2_true_1p5x_M_out": 38,
+          "k18_claimed_M_out": 32,
+          "uncertified_gap_stage2_to_3": "32 < ||n||_inf <= 38"
+        },
+        "stage3_true_output": {
+          "k18_claimed_1x": {"h_max": 34.41, "M_out": 28},
+          "true_1p5x": {"h_max": 45.40, "M_out": 32}
+        },
+        "k12_impact": "K12's Fincke-Pohst ellipsoid scan only reached h_hat <= 26.5 (based on the same 1/v^3 bug); it does NOT cover Stage 3's true h_hat <= 45.40."
+      },
+      "required_fix": "Replace h_max = ln(K_L2) - ln(L_lower) + C_h with h_max = 1.5 * (ln(K_L2) - ln(L_lower)) + C_h in h3_lll_cert_31k.cpp, re-run Stages 2 & 3 (e.g. M_in = 1302 -> M_out ~ 39 -> M_out ~ 33 -> further LLL stage at C=10^10..10^12 to get h_hat_max below ~30), and run a Fincke-Pohst ellipsoid scan covering the true h_hat_max."
+    },
+    {
+      "id": "BUG-K18-2",
+      "severity": "CRITICAL (INVALIDATES K18 EXHAUSTIVE BOX SCAN)",
+      "target": "K18 (wave_v150/k18_h3_31k_kill/h3_lll_cert_31k.cpp line 696, h3_kill10300_cert.json)",
+      "summary": "Exhaustive box scan used threshold K_L2 / v_*^3 = 1.56734e-05 instead of true K_L2 / v_*^2 = 3.20302e-04 (20.44x too tight), missing points below the true threshold.",
+      "details": {
+        "k18_threshold_v3": 1.567344e-05,
+        "true_threshold_v2": 3.203016e-04,
+        "ratio": 20.435954,
+        "missed_point_example": {
+          "n": [21, -23, 7, 4],
+          "recomputed_dist_L2": 0.000100404,
+          "below_true_threshold": true,
+          "h_hat_of_n": 522.6843
+        },
+        "stale_comment_note": "h3_lll_cert_31k.cpp comment states 3,500,496 points while actual loop checks 73^4 = 28,398,241 points."
+      },
+      "required_fix": "Replace K_L2 / (v_star^3) with K_L2 / (v_star^2) in the box scan (or better, replace the box scan with an exact Fincke-Pohst ellipsoid enumeration up to the true 1.5x h_hat_max, filtering out points with h_hat > h_hat_max such as [21,-23,7,4])."
+    },
+    {
+      "id": "BUG-K19-1",
+      "severity": "MEDIUM (CODING/INTERFACE MISMATCH — FORTUITOUSLY SOUND AT 47K DIGITS)",
+      "target": "K19 (wave_v150/k19_h32_h4_47k_kill/h32_lll_M13400_C47000.txt, h4_lll_pos_M13400_C47000.txt, h4_lll_neg_M13400_C47000.txt)",
+      "summary": "K19 fed raw zB_orig vectors into the 7D LLL input files while copying c_m_sum and max_diag_Hinv from the LLL-reduced height basis zB_red (unlike K10 and K14, which properly transformed zB to zB_red = U_red * zB_orig).",
+      "details": {
+        "H32_max_diag_H_red_inv": 4.658354406693424,
+        "H32_max_diag_H_orig_inv": 8.746657903450815,
+        "H32_U_red_T_inf_norm": 4.0,
+        "H4_max_diag_H_red_inv": 3.267639287858514,
+        "H4_max_diag_H_orig_inv": 6.886841688019458,
+        "H4_U_red_T_inf_norm": 6.0,
+        "why_still_mathematically_sound": [
+          "Input domination: ||n_orig||_inf <= ||U_red^T||_inf * ||n_red||_inf <= 6 * 10^13396.98 = 10^13397.76 << 10^13400 = M_0.",
+          "Rounding margin: c_m_sum(orig) = 2.1396 < 3.6149 (H_{3/2}) and 2.7253 < 3.1726 (H_4), so using c_m_sum(red) was strictly conservative.",
+          "Bridge invariance: h_hat_max (115964 on H_{3/2}, 115965 on H_4) is basis-invariant, so M_new = floor(sqrt(h_hat_max * max_diag_H_red_inv)) = 734 (H_{3/2}) and 615 (H_4) ARE valid bounds on ||n_red||_inf, bridging gap-free into K10 and K14 (which operate in zB_red with M_0 = 10^1000)."
+        ]
+      },
+      "required_fix": "Either transform zB -> U_red * zB before writing K19's LLL input files, or explicitly document that K19 runs in zB_orig with M_0 = 10^13400 >= 6 * 10^13396.98 and outputs basis-invariant h_hat_max before projecting to ||n_red||_inf."
+    }
+  ],
+  "auditability_defects": [
+    {
+      "id": "AUDIT-K18-1",
+      "target": "K18 Stage 1 (C = 10^30960)",
+      "issue": "save_full_exact = false in h3_lll_cert_31k.cpp omitted U_exact, B_red_exact, D_exact, Delta_exact, N6_exact, rmin_exact, Qlow_exact from h3_kill10300_cert.json for Stage 1. Only Stages 2 and 3 can be independently re-verified from JSON."
+    },
+    {
+      "id": "AUDIT-K19-1",
+      "target": "K19 (lll_exact_gs_47k.cpp lines 465-610)",
+      "issue": "windowed_lll(B, rounds) does not return U to main(); main() only checks |det(B_red)| == |det(B_init)|, which is necessary but NOT sufficient for B_red = U * B_init with U in GL_7(Z). Furthermore, neither U, B_red, D_1..D_7, Delta, N_7, nor r_min are exported in K19's JSON certificates."
+    },
+    {
+      "id": "AUDIT-K19-2",
+      "target": "K19 (lll_exact_gs_47k.cpp lines 595-630)",
+      "issue": "K19's exact GMP integer inequality only checks r_min^2 > D_6 * (30 * M_0)^2 (proving ell_lb > 30*M_0), then computes log10_L_lb, h_hat_max, and M_new in 256-bit MPFR with MPFR_RNDN rather than directed rounding (MPFR_RNDD/MPFR_RNDU) or an exact integer Q_low bound."
+    }
+  ],
+  "independent_reverification_results": {
+    "K18_stage2_exported_exact_gs": {
+      "C_exp": 22,
+      "B_red_eq_B_orig_U": true,
+      "det_U": -1,
+      "unimodular_ok": true,
+      "D_exact_match": true,
+      "D6_eq_Delta_sq": true,
+      "Delta_match": true,
+      "N6_match": true,
+      "rmin_match": true,
+      "exact_ineq_at_k18_M_in_1063": true,
+      "exact_ineq_at_true_M_in_1301": false
+    },
+    "K18_stage3_exported_exact_gs": {
+      "C_exp": 15,
+      "B_red_eq_B_orig_U": true,
+      "det_U": -1,
+      "unimodular_ok": true,
+      "D_exact_match": true,
+      "D6_eq_Delta_sq": true,
+      "Delta_match": true,
+      "N6_match": true,
+      "rmin_match": true,
+      "exact_ineq_at_k18_M_in_32": true
+    },
+    "period_and_aj_crosschecks": {
+      "H_3_31500d_vs_K12_8000d_min_digits": 8040.62,
+      "H_3_31500d_vs_K12_200d_min_digits": 251.62,
+      "H_3_sheet_symmetry": "z_pos + z_neg - zB_orig[0] == 0 (err = 4.26e-102)",
+      "H_3_2_47200d_vs_K10_4000d_min_digits": 4000.3,
+      "H_3_2_sheet_symmetry": "[inf_+ - inf_-] in Lambda_MW (n_red=[1,-1,1,0,0] in K3 cert), so pos & neg sheets have identical inhomogeneous distance",
+      "H_4_47200d_vs_K14_4000d_min_digits": 4000.3,
+      "H_4_sheet_symmetry": "z_pos + z_neg + zB_orig[0] == 0 (err = 0.000e+00 at 100 dps), explaining identical frac_dist = 0.274516 on pos & neg branches",
+      "verdict": "ALL PASS — ZERO SIGN, BRANCH, OR SHEET ERRORS"
+    },
+    "K19_bridges_into_K10_K14_K3_K11": {
+      "H_3_2": {
+        "K19_M1_red": 734,
+        "K10_M0_red": "10^1000",
+        "K10_h_hat_cert": 32.8523,
+        "K3_h_hat_scan": 32.9,
+        "margin": 0.0477,
+        "V_vs_v_cancellation": "Verified: both Astra K_L2/V^2 and Kummer 3*ln(V) + c_k are in terms of V = v_orig + 3, so V cancels with zero gap.",
+        "verdict": "PASS (GAP-FREE)"
+      },
+      "H_4": {
+        "K19_M1_red_pos": 615,
+        "K19_M1_red_neg": 615,
+        "K14_M0_red": "10^1000",
+        "K14_h_hat_cert_neg": 34.6345,
+        "K14_h_hat_cert_pos": 34.8317,
+        "K11_h_hat_scan": 35.0,
+        "margin": 0.1683,
+        "verdict": "PASS (GAP-FREE IN G SUBSET J(H_4)(Q))"
+      }
+    }
+  }
+}

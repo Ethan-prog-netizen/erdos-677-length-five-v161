@@ -1,0 +1,220 @@
+{
+  "H_2": {
+    "index_I_proved": 1,
+    "unconditional": true,
+    "regulator_R_G": "0.05024346888564055213937595759916503705824",
+    "lambda_1_G": "0.37701661187311348096303142935772045",
+    "minkowski_I_ge_7_threshold": 0.253067212754262,
+    "padic_cert": {
+      "primes": [
+        {
+          "p": 2,
+          "max_v": 12,
+          "max_depth": 7,
+          "nodes_visited": 33095,
+          "leaves_count": 12556,
+          "extra_refinement": 2,
+          "static_cp": 2.77258872223978,
+          "dynamic_mu_p": 2.61855601544938
+        },
+        {
+          "p": 3,
+          "max_v": 6,
+          "max_depth": 5,
+          "nodes_visited": 7114,
+          "leaves_count": 1804,
+          "extra_refinement": 2,
+          "static_cp": 2.19722457733622,
+          "dynamic_mu_p": 1.64791843300329
+        },
+        {
+          "p": 5,
+          "max_v": 2,
+          "max_depth": 2,
+          "nodes_visited": 4031,
+          "leaves_count": 775,
+          "extra_refinement": 1,
+          "static_cp": 1.0729586082894,
+          "dynamic_mu_p": 0.965662747462076
+        },
+        {
+          "p": 509,
+          "max_v": 0,
+          "max_depth": 1,
+          "nodes_visited": 260102,
+          "leaves_count": 260102,
+          "extra_refinement": 1,
+          "static_cp": 0,
+          "dynamic_mu_p": 1.66198613774681
+        }
+      ],
+      "sum_static_cp": 6.0427719078654,
+      "sum_dynamic_mu_p": 6.89412333366155,
+      "elapsed_s": 6.01
+    },
+    "archimedean_cert": {
+      "weights": [
+        100,
+        60,
+        30,
+        1
+      ],
+      "L_certified_lower_bound": 0.05,
+      "c_inf_w_upper_bound": 0.9985774245179969,
+      "elapsed_s": 2.41,
+      "stdout": "Face 0: nodes=46738 ok=1\nFace 1: nodes=20964 ok=1\nFace 2: nodes=670 ok=1\nFace 3: nodes=41374 ok=1\nRESULT ok=1 L_target=0.05 total_nodes=109746 pruned_K=23858 certified_D=31143 max_depth=20\nCERTIFIED c_inf_w <= 0.998577424517997"
+    },
+    "c_f_sharp_w_upper": 7.892700758179547,
+    "kummer_box_cert": {
+      "h_lim": 0.27,
+      "B_w": 3507.647129392518,
+      "certified_box": [
+        35,
+        58,
+        116,
+        3507
+      ],
+      "searched_box": [
+        36,
+        59,
+        117,
+        3517
+      ],
+      "total_prim_K_Q_pts": 288,
+      "pts_below_h_lim": [
+        {
+          "kappa": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "h_hat_est": 0.0,
+          "is_origin": true
+        }
+      ],
+      "nonzero_pts_below_h_lim": 0,
+      "elapsed_s": 0.74
+    },
+    "saturated_primes": [
+      2,
+      3,
+      5
+    ],
+    "conclusion": "I <= 6 and 2,3,5 nmid I => I = [J(H_2)(Q) : G] = 1 unconditionally!"
+  },
+  "H_{4/3}": {
+    "index_I_proved": 1,
+    "unconditional": true,
+    "regulator_R_G": "0.03259921082730339723749105611924910112397",
+    "lambda_1_G": "0.40083645492077270173989689716598192",
+    "minkowski_I_ge_7_threshold": 0.2271264691297987,
+    "padic_cert": {
+      "primes": [
+        {
+          "p": 2,
+          "max_v": 16,
+          "max_depth": 9,
+          "nodes_visited": 175687,
+          "leaves_count": 66060,
+          "extra_refinement": 2,
+          "static_cp": 3.69678496298637,
+          "dynamic_mu_p": 3.38871954940487
+        },
+        {
+          "p": 3,
+          "max_v": 5,
+          "max_depth": 4,
+          "nodes_visited": 12865,
+          "leaves_count": 3714,
+          "extra_refinement": 2,
+          "static_cp": 1.83102048111352,
+          "dynamic_mu_p": 1.64791843300329
+        },
+        {
+          "p": 5,
+          "max_v": 4,
+          "max_depth": 3,
+          "nodes_visited": 38406,
+          "leaves_count": 7460,
+          "extra_refinement": 1,
+          "static_cp": 2.1459172165788,
+          "dynamic_mu_p": 1.60943791243574
+        },
+        {
+          "p": 7,
+          "max_v": 2,
+          "max_depth": 2,
+          "nodes_visited": 3144,
+          "leaves_count": 396,
+          "extra_refinement": 1,
+          "static_cp": 1.29727343270354,
+          "dynamic_mu_p": 0.972955074529621
+        },
+        {
+          "p": 181,
+          "max_v": 1,
+          "max_depth": 2,
+          "nodes_visited": 33112,
+          "leaves_count": 33112,
+          "extra_refinement": 1,
+          "static_cp": 1.73283234375528,
+          "dynamic_mu_p": 1.38626587500422
+        }
+      ],
+      "sum_static_cp": 10.7038284371375,
+      "sum_dynamic_mu_p": 9.00529684437774,
+      "elapsed_s": 3.73
+    },
+    "archimedean_cert": {
+      "weights": [
+        500,
+        350,
+        200,
+        1
+      ],
+      "L_certified_lower_bound": 0.012,
+      "c_inf_w_upper_bound": 1.4742828763980456,
+      "elapsed_s": 3.92,
+      "stdout": "Face 0: nodes=100182 ok=1\nFace 1: nodes=12972 ok=1\nFace 2: nodes=876 ok=1\nFace 3: nodes=77172 ok=1\nRESULT ok=1 L_target=0.012 total_nodes=191202 pruned_K=41496 certified_D=54233 max_depth=32\nCERTIFIED c_inf_w <= 1.47428287639805"
+    },
+    "c_f_sharp_w_upper": 10.479579720775787,
+    "kummer_box_cert": {
+      "h_lim": 0.25,
+      "B_w": 45687.48648946137,
+      "certified_box": [
+        91,
+        130,
+        228,
+        45687
+      ],
+      "searched_box": [
+        92,
+        131,
+        229,
+        45697
+      ],
+      "total_prim_K_Q_pts": 597,
+      "pts_below_h_lim": [
+        {
+          "kappa": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "h_hat_est": 0.0,
+          "is_origin": true
+        }
+      ],
+      "nonzero_pts_below_h_lim": 0,
+      "elapsed_s": 7.9
+    },
+    "saturated_primes": [
+      2,
+      3,
+      5
+    ],
+    "conclusion": "I <= 6 and 2,3,5 nmid I => I = [J(H_{4/3})(Q) : G] = 1 unconditionally!"
+  }
+}
